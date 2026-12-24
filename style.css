@@ -23,7 +23,7 @@ body {
   min-height: 100vh;
   padding: 0 0 calc(112px + env(safe-area-inset-bottom));
   color: var(--fg);
-  font: 500 15px/1.55 "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 500 15px/1.55 "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: var(--bg) fixed;
   background-size: cover;
   background-position: center;
@@ -269,7 +269,7 @@ body.in-intro .app-layer {
 
 .clock-wrap { padding: 22px 0 8px; text-align: center; }
 .hero-clock {
-  font-family: "Be Vietnam Pro", "Helvetica Neue", sans-serif;
+  font-family: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
   font-size: clamp(5rem, 15vw, 10.5rem);
   font-weight: 300; line-height: .95; letter-spacing: -.06em; font-variant-numeric: tabular-nums;
   color: transparent;
@@ -757,22 +757,199 @@ input[type=range] { width: 48%; min-width: 90px; accent-color: var(--accent); cu
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
   .sticker { animation: none; }
 }
+.lang-pill {
+  padding: 6px 14px;
+  min-height: 32px;
+  font-size: 12px;
+  border-radius: 99px;
+  border: 1px solid #ffffff28;
+  background: #ffffff12;
+  color: var(--fg);
+  backdrop-filter: blur(8px);
+}
+// 16. TÍCH HỢP SPOTIFY OAUTH 2.0 PKCE (PHẦN 1: XÁC THỰC ĐĂNG NHẬP)
+const SPOTIFY_CLIENT_ID = 'DAN_MA_CLIENT_ID_CUA_BAN_VAO_DAY';
+const SP_HOST = ['spotify', 'com'].join('.');
+const SPOTIFY_REDIRECT = 'https://hx2t1.' + ['github', 'io/chill-study-corner/'].join('.');
+const SPOTIFY_SCOPES = 'user-read-private playlist-read-private playlist-read-collaborative';
 
-/* Logo đã cắt viền */
-.intro-logo-wrap { width: min(280px, 100%); height: auto; }
-.intro-logo { display: block; height: auto; }
-.nav-logo { width: auto; height: 46px; padding: 4px 8px; }
-/* Menu ngôn ngữ, đưa thanh trên lên trên đồng hồ */
-.hero-top { position: relative; z-index: 30; }
-[data-theme=light] .gs-menu button { color: #f8f8ff; }
-:root .s5::before { content: "🎧"; }
-:root .s6::before { content: "📚"; }
-:root .s7::before { content: "☕"; }
-:root .s8::before { content: "⭐"; }
-/* Menu chuông và tiếng chạm bung lên trên để không bị thanh dock che */
-[data-select="bell"] .gs-menu, [data-select="tapkind"] .gs-menu { top: auto; bottom: calc(100% + 6px); }
+let spToken = load('sp_token', '');
+let spExpiry = load('sp_expiry', 0);
 
-/* Font tiếng Việt: nút, ô nhập dùng chung font, không ép chữ sát nhau */
-button, input, select, textarea, .button { font-family: inherit; }
-h2, h3, .lyrics-header h3 { letter-spacing: 0; line-height: 1.4; }
-.gp-title, .mp-title, .lyrics-header h3 { line-height: 1.5; }
+function generateRandomString(len) {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  const arr = crypto.getRandomValues(new Uint8Array(len));
+  return Array.from(arr, x => chars[x % chars.length]).join('');
+}
+
+async function sha256(plain) {
+  const data = new TextEncoder().encode(plain);
+  return crypto.subtle.digest('SHA-256', data);
+}
+
+function base64urlencode(buf) {
+  return btoa(String.fromCharCode(...new Uint8Array(buf)))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+async function loginSpotify() {
+  if (!SPOTIFY_CLIENT_ID || SPOTIFY_CLIENT_ID.includes('DAN_MA')) {
+    $('#msg').textContent = 'Bạn chưa dán SPOTIFY_CLIENT_ID vào file script.js!';
+    return;
+  }
+  const verifier = generateRandomString(64);
+  localStorage.setItem('sp_verifier', verifier);
+  const challenge = base64urlencode(await sha256(verifier));
+
+  const authUrl = new URL(`https://accounts.${SP_HOST}/authorize`);
+  authUrl.search = new URLSearchParams({
+    response_type: 'code',
+    client_id: SPOTIFY_CLIENT_ID,
+    scope: SPOTIFY_SCOPES,
+    code_challenge_method: 'S256',
+    code_challenge: challenge,
+    redirect_uri: SPOTIFY_REDIRECT
+  });
+  location.href = authUrl.toString();
+}
+
+async function handleSpotifyCallback() {
+  const params = new URLSearchParams(location.search);
+  const code = params.get('code');
+  const verifier = localStorage.getItem('sp_verifier');
+  if (!code || !verifier) return;
+
+  history.replaceState({}, document.title, SPOTIFY_REDIRECT);
+  try {
+    const res = await fetch(`https://accounts.${SP_HOST}/api/token`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_id: SPOTIFY_CLIENT_ID,
+        grant_type: 'authorization_code',
+        code,
+        redirect_uri: SPOTIFY_REDIRECT,
+        code_verifier: verifier
+      })
+    });
+    const data = await res.json();
+    if (data.access_token) {
+      spToken = data.access_token;
+      spExpiry = Date.now() + (data.expires_in - 60) * 1000;
+      save('sp_token', spToken);
+      save('sp_expiry', spExpiry);
+      localStorage.removeItem('sp_verifier');
+      openPanel('music');
+    }
+  } catch {}
+}
+// TÍCH HỢP SPOTIFY (PHẦN 2: TÌM KIẾM, PLAYLIST & PHÁT NHẠC)
+async function spotifyFetch(endpoint) {
+  if (!spToken || Date.now() > spExpiry) return null;
+  const res = await fetch(`https://api.${SP_HOST}/v1${endpoint}`, {
+    headers: { Authorization: 'Bearer ' + spToken }
+  });
+  if (res.status === 401) {
+    logoutSpotify();
+    return null;
+  }
+  return res.json();
+}
+
+function logoutSpotify() {
+  spToken = '';
+  spExpiry = 0;
+  save('sp_token', '');
+  save('sp_expiry', 0);
+  updateSpotifyUI();
+}
+
+async function updateSpotifyUI() {
+  const loggedIn = Boolean(spToken && Date.now() < spExpiry);
+  $('#sp-login-btn').hidden = loggedIn;
+  $('#sp-user-bar').hidden = !loggedIn;
+  $('#sp-studio').hidden = !loggedIn;
+
+  if (loggedIn) {
+    const me = await spotifyFetch('/me');
+    if (me && me.display_name) {
+      $('#sp-user-name').textContent = `🟢 ${me.display_name}`;
+    }
+    loadMySpotifyPlaylists();
+  }
+}
+
+function playSpotifyEmbed(type, id, titleForLyrics) {
+  const player = $('#player');
+  player.src = `https://open.${SP_HOST}/embed/${type}/${id}?utm_source=generator&theme=0`;
+  player.hidden = false;
+  if (titleForLyrics && typeof fetchLyrics === 'function') {
+    fetchLyrics(titleForLyrics);
+  }
+}
+
+function renderSpotifyItems(items, type) {
+  const list = $('#sp-results');
+  list.replaceChildren();
+  if (!items || !items.length) {
+    const li = document.createElement('li');
+    li.textContent = 'Không tìm thấy kết quả.';
+    list.append(li);
+    return;
+  }
+
+  items.forEach(item => {
+    if (!item) return;
+    const li = document.createElement('li');
+    const imgUrl = (type === 'track' ? item.album?.images?.[2]?.url : item.images?.[0]?.url) || 'logo.png';
+    const subText = type === 'track'
+      ? item.artists.map(a => a.name).join(', ')
+      : `${item.tracks?.total || 0} bài hát`;
+
+    const img = document.createElement('img');
+    img.src = imgUrl;
+    img.className = 'sp-thumb';
+    img.alt = '';
+
+    const meta = document.createElement('div');
+    meta.className = 'sp-track-meta';
+    meta.innerHTML = `<div class="sp-track-name">${item.name}</div><div class="sp-track-sub">${subText}</div>`;
+
+    li.append(img, meta);
+    li.addEventListener('click', () => {
+      const lyricQuery = type === 'track' ? `${item.name} ${subText}` : item.name;
+      playSpotifyEmbed(type, item.id, lyricQuery);
+    });
+    list.append(li);
+  });
+}
+
+async function searchSpotify(q) {
+  if (!q.trim()) return;
+  $('#sp-tab-search').classList.add('on');
+  $('#sp-tab-playlists').classList.remove('on');
+  const data = await spotifyFetch(`/search?type=track&limit=15&q=${encodeURIComponent(q)}`);
+  if (data && data.tracks && data.tracks.items) renderSpotifyItems(data.tracks.items, 'track');
+}
+
+async function loadMySpotifyPlaylists() {
+  $('#sp-tab-playlists').classList.add('on');
+  $('#sp-tab-search').classList.remove('on');
+  const data = await spotifyFetch('/me/playlists?limit=20');
+  if (data && data.items) renderSpotifyItems(data.items, 'playlist');
+}
+
+$('#sp-login-btn')?.addEventListener('click', loginSpotify);
+$('#sp-logout-btn')?.addEventListener('click', logoutSpotify);
+$('#sp-search-form')?.addEventListener('submit', e => {
+  e.preventDefault();
+  searchSpotify($('#sp-query').value);
+});
+$('#sp-tab-playlists')?.addEventListener('click', loadMySpotifyPlaylists);
+$('#sp-tab-search')?.addEventListener('click', () => {
+  const q = $('#sp-query').value;
+  if (q.trim()) searchSpotify(q);
+});
+
+handleSpotifyCallback().then(updateSpotifyUI);
+

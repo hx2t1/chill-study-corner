@@ -160,8 +160,7 @@
         <ul id="list" class="clean-list"></ul>
         <p class="helper" data-i18n="todo_hint">Hoàn thành từng việc nhỏ cũng là tiến bộ rồi.</p>
       </section>
-
-      <!-- 3. NHẠC TRỰC TUYẾN (SPOTIFY / YOUTUBE) -->
+      <!-- 3. NHẠC TRỰC TUYẾN (SPOTIFY CONNECT + EMBED) -->
       <section id="p-music" class="glass panel" hidden>
         <div class="section-heading">
           <div>
@@ -171,12 +170,42 @@
           <div class="heading-icon">♫</div>
         </div>
 
-        <form id="music" class="row task-form">
-          <input id="link" type="url" data-i18n-ph="music_ph" placeholder="Dán link YouTube hoặc Spotify..." />
-          <button type="submit" class="button primary" data-i18n="open_btn">Mở</button>
-        </form>
+        <!-- KHU VỰC LIÊN KẾT SPOTIFY -->
+        <div class="sp-connect-box">
+          <button id="sp-login-btn" type="button" class="button sp-btn">
+            <span>🎧 Liên kết tài khoản Spotify</span>
+          </button>
+          <div id="sp-user-bar" class="sp-user-bar" hidden>
+            <span id="sp-user-name">Đã kết nối Spotify</span>
+            <button id="sp-logout-btn" type="button" class="button soft">Ngắt kết nối</button>
+          </div>
+        </div>
 
-        <div class="row" style="justify-content: space-between; margin: 8px 0;">
+        <!-- TÌM KIẾM & PLAYLIST SPOTIFY (HIỆN KHI ĐÃ ĐĂNG NHẬP) -->
+        <div id="sp-studio" class="sp-studio" hidden>
+          <form id="sp-search-form" class="row task-form">
+            <input id="sp-query" type="text" placeholder="Tìm bài hát, nghệ sĩ trên Spotify..." autocomplete="off" />
+            <button type="submit" class="button primary">Tìm</button>
+          </form>
+
+          <div class="row" style="gap: 6px; margin-bottom: 8px;">
+            <button id="sp-tab-search" type="button" class="button soft on">Kết quả tìm kiếm</button>
+            <button id="sp-tab-playlists" type="button" class="button soft">Playlist của tôi</button>
+          </div>
+
+          <ul id="sp-results" class="clean-list sp-results"></ul>
+        </div>
+
+        <!-- DÁN LINK THỦ CÔNG (DỰ PHÒNG) -->
+        <details class="sp-link-fallback">
+          <summary class="helper" style="cursor:pointer;">Hoặc dán link YouTube / Spotify thủ công</summary>
+          <form id="music" class="row task-form" style="margin-top:8px;">
+            <input id="link" type="url" data-i18n-ph="music_ph" placeholder="Dán link YouTube hoặc Spotify..." />
+            <button type="submit" class="button primary" data-i18n="open_btn">Mở</button>
+          </form>
+        </details>
+
+        <div class="row" style="justify-content: space-between; margin: 10px 0;">
           <label class="check-field" style="margin: 0;">
             <input id="toggle-lyrics-1" type="checkbox" class="lyrics-toggle" />
             <span data-i18n="show_lyrics">Hiện lời bài hát (Spotify Style)</span>
