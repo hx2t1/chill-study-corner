@@ -23,7 +23,7 @@ body {
   min-height: 100vh;
   padding: 0 0 calc(112px + env(safe-area-inset-bottom));
   color: var(--fg);
-  font: 500 15px/1.55 "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 500 15px/1.55 "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: var(--bg) fixed;
   background-size: cover;
   background-position: center;
@@ -269,7 +269,7 @@ body.in-intro .app-layer {
 
 .clock-wrap { padding: 22px 0 8px; text-align: center; }
 .hero-clock {
-  font-family: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
+  font-family: "Be Vietnam Pro", "Helvetica Neue", sans-serif;
   font-size: clamp(5rem, 15vw, 10.5rem);
   font-weight: 300; line-height: .95; letter-spacing: -.06em; font-variant-numeric: tabular-nums;
   color: transparent;
@@ -757,13 +757,22 @@ input[type=range] { width: 48%; min-width: 90px; accent-color: var(--accent); cu
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
   .sticker { animation: none; }
 }
-.lang-pill {
-  padding: 6px 14px;
-  min-height: 32px;
-  font-size: 12px;
-  border-radius: 99px;
-  border: 1px solid #ffffff28;
-  background: #ffffff12;
-  color: var(--fg);
-  backdrop-filter: blur(8px);
-}
+
+/* Logo đã cắt viền */
+.intro-logo-wrap { width: min(280px, 100%); height: auto; }
+.intro-logo { display: block; height: auto; }
+.nav-logo { width: auto; height: 46px; padding: 4px 8px; }
+/* Menu ngôn ngữ, đưa thanh trên lên trên đồng hồ */
+.hero-top { position: relative; z-index: 30; }
+[data-theme=light] .gs-menu button { color: #f8f8ff; }
+:root .s5::before { content: "🎧"; }
+:root .s6::before { content: "📚"; }
+:root .s7::before { content: "☕"; }
+:root .s8::before { content: "⭐"; }
+/* Menu chuông và tiếng chạm bung lên trên để không bị thanh dock che */
+[data-select="bell"] .gs-menu, [data-select="tapkind"] .gs-menu { top: auto; bottom: calc(100% + 6px); }
+
+/* Font tiếng Việt: nút, ô nhập dùng chung font, không ép chữ sát nhau */
+button, input, select, textarea, .button { font-family: inherit; }
+h2, h3, .lyrics-header h3 { letter-spacing: 0; line-height: 1.4; }
+.gp-title, .mp-title, .lyrics-header h3 { line-height: 1.5; }
