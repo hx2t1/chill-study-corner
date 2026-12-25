@@ -38,12 +38,6 @@
     <span class="sticker s8"></span>
   </div>
 
-  <!-- VISUALIZER SÓNG NHẠC NHỎ BÊN TRÁI -->
-  <div id="viz-box" class="viz-widget glass app-layer" title="Audio Visualizer">
-    <canvas id="viz-canvas" width="110" height="36"></canvas>
-    <span id="viz-label" class="viz-label">CHILL WAVE</span>
-  </div>
-
   <!-- MINI PLAYER NHỎ GỌN BÊN PHẢI -->
   <div id="mini-player" class="mini-player glass app-layer" hidden>
     <div id="mp-disc" class="mp-disc">♫</div>
@@ -100,6 +94,11 @@
       </div>
     </div>
   </header>
+
+  <!-- VISUALIZER -->
+  <div id="viz-box" class="viz-widget glass app-layer" aria-hidden="true">
+    <canvas id="viz-canvas"></canvas>
+  </div>
 
   <div class="workspace app-layer">
     <main>
@@ -229,7 +228,9 @@
           </label>
         </div>
 
+        <button type="button" class="button soft repeat-toggle" aria-pressed="false">🔁 Lặp 1 bài: tắt</button>
         <p id="msg" class="helper"></p>
+        <div id="yt-frame" hidden><div id="yt-holder"></div></div>
         <iframe id="player" hidden allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 
         <div class="row link-row">
@@ -277,6 +278,7 @@
               <button id="prev" type="button" class="button soft">⏮</button>
               <button id="next" type="button" class="button soft">⏭</button>
               <button id="shuffle" type="button" class="button soft" data-i18n="shuffle">🔀 Ngẫu nhiên</button>
+              <button type="button" class="button soft repeat-toggle" aria-pressed="false">🔁 Lặp 1 bài: tắt</button>
             </div>
             <div class="gp-vol">
               <span>🔊</span>
@@ -475,6 +477,11 @@
       <div class="lyrics-search-row">
         <input id="lyrics-query" type="text" data-i18n-ph="lyrics_ph" placeholder="Tìm tên bài hát để lấy lời..." />
         <button id="lyrics-find-btn" type="button" class="button soft" data-i18n="find_btn">Tìm</button>
+      </div>
+      <div class="lyrics-offset">
+        <button id="lyric-later" type="button" class="button soft">Lời chậm lại</button>
+        <span id="lyric-offset">0.0s</span>
+        <button id="lyric-sooner" type="button" class="button soft">Lời nhanh lên</button>
       </div>
       <div id="lyrics-body" class="lyrics-body">
         <p class="lyric-placeholder" data-i18n="lyrics_hint">Bật nhạc hoặc nhập tên bài hát để xem lời chạy theo nhạc ✨</p>
