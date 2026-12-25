@@ -170,37 +170,19 @@
           <div class="heading-icon">♫</div>
         </div>
 
-        <!-- KHU VỰC LIÊN KẾT SPOTIFY -->
-        <div class="sp-connect-box">
-          <button id="sp-login-btn" type="button" class="button sp-btn">
-            <span>🎧 Liên kết tài khoản Spotify</span>
-          </button>
-          <div id="sp-user-bar" class="sp-user-bar" hidden>
-            <span id="sp-user-name">Đã kết nối Spotify</span>
-            <button id="sp-logout-btn" type="button" class="button soft">Ngắt kết nối</button>
-          </div>
-        </div>
-
-        <!-- TÌM KIẾM & PLAYLIST SPOTIFY (HIỆN KHI ĐÃ ĐĂNG NHẬP) -->
-        <div id="sp-studio" class="sp-studio" hidden>
-          <form id="sp-search-form" class="row task-form">
-            <input id="sp-query" type="text" placeholder="Tìm bài hát, nghệ sĩ trên Spotify..." autocomplete="off" />
-            <button type="submit" class="button primary">Tìm</button>
-          </form>
-
-          <div class="row" style="gap: 6px; margin-bottom: 8px;">
-            <button id="sp-tab-search" type="button" class="button soft on">Kết quả tìm kiếm</button>
-            <button id="sp-tab-playlists" type="button" class="button soft">Playlist của tôi</button>
-          </div>
-
-          <ul id="sp-results" class="clean-list sp-results"></ul>
-        </div>
+        <!-- TÌM KIẾM YOUTUBE -->
+        <form id="yt-search-form" class="row task-form">
+          <input id="yt-query" type="text" data-i18n-ph="yt_ph" placeholder="Tìm bài hát, nghệ sĩ..." autocomplete="off" />
+          <button type="submit" class="button primary" data-i18n="yt_btn">Tìm</button>
+        </form>
+        <p id="yt-status" class="helper" role="status"></p>
+        <ul id="yt-results" class="clean-list"></ul>
 
         <!-- DÁN LINK THỦ CÔNG (DỰ PHÒNG) -->
         <details class="sp-link-fallback">
-          <summary class="helper" style="cursor:pointer;">Hoặc dán link YouTube / Spotify thủ công</summary>
+          <summary class="helper" style="cursor:pointer;">Hoặc dán link YouTube thủ công</summary>
           <form id="music" class="row task-form" style="margin-top:8px;">
-            <input id="link" type="url" data-i18n-ph="music_ph" placeholder="Dán link YouTube hoặc Spotify..." />
+            <input id="link" type="url" data-i18n-ph="music_ph" placeholder="Dán link YouTube..." />
             <button type="submit" class="button primary" data-i18n="open_btn">Mở</button>
           </form>
         </details>
@@ -217,7 +199,6 @@
 
         <div class="row link-row">
           <a href="https://music.youtube.com" target="_blank" rel="noopener" class="button soft">YouTube Music ↗</a>
-          <a href="https://open.spotify.com" target="_blank" rel="noopener" class="button soft">Spotify ↗</a>
         </div>
       </section>
 
