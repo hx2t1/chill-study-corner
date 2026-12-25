@@ -252,6 +252,26 @@ function syncGlassSelectUI(selectWrap, val) {
   });
 }
 
+// Đổi ngôn ngữ xong thì trả lại tên file / tên bài đang hiển thị
+function setName(el, name) {
+  if (!el.dataset.key) el.dataset.key = el.dataset.i18n || '';
+  if (name) {
+    delete el.dataset.i18n;
+    el.textContent = name;
+  } else {
+    el.dataset.i18n = el.dataset.key;
+    el.textContent = t(el.dataset.key);
+  }
+}
+const names = {};
+function showName(id, name) {
+  names[id] = name;
+  setName($('#' + id), name);
+}
+function refreshNames() {
+  Object.entries(names).forEach(([id, name]) => setName($('#' + id), name));
+}
+
 function applyLanguage(lang) {
   currentLang = I18N[lang] ? lang : 'vi';
   save('lang', currentLang);
@@ -270,6 +290,7 @@ function applyLanguage(lang) {
   });
 
   updateClock();
+  refreshNames();
   if (typeof renderStats === 'function') renderStats();
   if (typeof renderTimer === 'function') renderTimer();
 }
@@ -363,10 +384,17 @@ $('#dim').addEventListener('input', updateGlass);
 updateGlass();
 
 // 4. THỐNG KÊ PHIÊN HỌC TRONG NGÀY
-const todayKey = () => 'stats:' + new Date().toISOString().slice(0, 10);
-let stats = load(todayKey(), { sessions: 0, minutes: 0 });
+const todayKey = () => 'stats:' + new Date().toLocaleDateString('sv-SE');
+let stats;
+let statsDay = '';
+function loadStats() {
+  statsDay = todayKey();
+  stats = load(statsDay, { sessions: 0, minutes: 0 });
+}
+loadStats();
 
 function renderStats() {
+  if (statsDay !== todayKey()) loadStats();
   $('#stats').textContent = `${stats.sessions} ${t('sessions')} · ${stats.minutes} ${t('minutes')}`;
 }
 renderStats();
@@ -414,6 +442,7 @@ function timerTick() {
     renderTimer();
     playBell();
     if (isStudy) {
+      if (statsDay !== todayKey()) loadStats();
       stats.sessions += 1;
       stats.minutes += Math.max(1, Number($('#study').value) || 25);
       save(todayKey(), stats);
@@ -572,19 +601,22 @@ function parseLRC(lrcText) {
   return lines;
 }
 
+let lyricsRequest = 0;
 async function fetchLyrics(query) {
-  const clean = query.replace(/\(.*?\)|\[.*?\]|official|mv|lyrics|audio|video|hd|4k/gi, '').trim();
+  const clean = query.replace(/\(.*?\)|\[.*?\]|\b(official|mv|lyrics|audio|video|hd|4k)\b/gi, '').trim();
   if (!clean) return;
-  $('#lyrics-song-title').textContent = clean;
+  showName('lyrics-song-title', clean);
   $('#lyrics-query').value = clean;
   lyricsBody.innerHTML = '<p class="lyric-placeholder">⏳ ...</p>';
   syncedLyrics = new Array();
   activeLyricIdx = -1;
+  const request = ++lyricsRequest;
 
   try {
     const apiHost = ['https://lrclib', 'net/api/search?q='].join('.');
     const res = await fetch(apiHost + encodeURIComponent(clean));
     const data = await res.json();
+    if (request !== lyricsRequest) return;
     const hit = data.find(x => x.syncedLyrics) || data.find(x => x.plainLyrics);
 
     if (!hit) {
@@ -615,6 +647,7 @@ async function fetchLyrics(query) {
       });
     }
   } catch {
+    if (request !== lyricsRequest) return;
     lyricsBody.innerHTML = `<p class="lyric-placeholder">${t('lyrics_hint')}</p>`;
   }
 }
@@ -852,7 +885,7 @@ const mineSeek = $('#mine-seek');
 $('#myfx').addEventListener('change', event => {
   const file = event.target.files ? event.target.files[0] : null;
   if (!file) return;
-  $('#myfx-label').textContent = file.name;
+  showName('myfx-label', file.name);
   $('#mine-title').textContent = file.name.replace(/\.\w+$/, '');
   if (mineAudio.dataset.objectUrl) URL.revokeObjectURL(mineAudio.dataset.objectUrl);
   const objectUrl = URL.createObjectURL(file);
@@ -889,7 +922,7 @@ $('#mine-clear')?.addEventListener('click', () => {
   mineAudio.removeAttribute('src');
   mineBox.hidden = true;
   $('#myfx').value = '';
-  $('#myfx-label').textContent = t('no_file');
+  showName('myfx-label', '');
 });
 
 // 10. VISUALIZER SÓNG NHẠC BÊN TRÁI
@@ -982,11 +1015,11 @@ function applyBackground(file) {
     video.removeAttribute('src');
     video.hidden = true;
     document.body.style.backgroundImage = '';
-    $('#bgfile-label').textContent = t('no_file');
+    showName('bgfile-label', '');
     return;
   }
 
-  $('#bgfile-label').textContent = file.name || 'Custom Backdrop';
+  showName('bgfile-label', file.name || 'Custom Backdrop');
   backgroundUrl = URL.createObjectURL(file);
   if (file.type.startsWith('video/')) {
     document.body.style.backgroundImage = '';
@@ -1023,6 +1056,14 @@ $('#nobg').addEventListener('click', async () => {
 });
 
 $('#vsound').addEventListener('change', () => { $('#bgv').muted = !$('#vsound').checked; });
+
+// Trình duyệt chặn tự phát video có tiếng, nên phát lại ở lần chạm đầu
+document.addEventListener('click', () => {
+  const video = $('#bgv');
+  if (!video.hidden && video.paused) {
+    video.play().then(() => { $('#bgmsg').textContent = ''; }).catch(() => {});
+  }
+});
 
 function updateVideoLook() {
   $('#bgv').style.filter = `blur(${Number($('#bblur').value)}px)`;
@@ -1130,16 +1171,16 @@ function renderQueue() {
     const empty = document.createElement('li');
     empty.textContent = t('no_song');
     queue.append(empty);
-    $('#gp-title').textContent = t('no_song');
+    showName('gp-title', '');
     $('#mp-title').textContent = t('no_song');
-    $('#songs-label').textContent = t('no_file');
+    showName('songs-label', '');
     return;
   }
 
-  $('#songs-label').textContent = `${songs.length} audio`;
+  showName('songs-label', `${songs.length} audio`);
   if (currentSong === -1) {
     const firstTitle = songs[0].name.replace(/\.\w+$/, '');
-    $('#gp-title').textContent = firstTitle;
+    showName('gp-title', firstTitle);
     $('#mp-title').textContent = firstTitle;
   }
 
@@ -1188,7 +1229,7 @@ function playSong(index) {
   songPlayer.volume = Number(gpVol.value);
 
   const cleanTitle = songs[currentSong].name.replace(/\.\w+$/, '');
-  $('#gp-title').textContent = cleanTitle;
+  showName('gp-title', cleanTitle);
   $('#mp-title').textContent = cleanTitle;
   fetchLyrics(cleanTitle);
 
@@ -1269,188 +1310,7 @@ database('readonly', store => store.get('songs'))
   })
   .catch(renderQueue);
 
-applyLanguage(currentLang);
-// 15. TÍCH HỢP SPOTIFY OAUTH 2.0 PKCE (ĐĂNG NHẬP, TÌM KIẾM & PLAYLIST)
-const SPOTIFY_CLIENT_ID = '866fb7895a66408e979a5ba64eb223b4';
-const SP_HOST = ['spotify', 'com'].join('.');
-const SPOTIFY_REDIRECT = 'https://hx2t1.' + ['github', 'io/chill-study-corner/'].join('.');
-const SPOTIFY_SCOPES = 'user-read-private playlist-read-private playlist-read-collaborative';
-
-let spToken = load('sp_token', '');
-let spExpiry = load('sp_expiry', 0);
-
-function generateRandomString(len) {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-  const arr = crypto.getRandomValues(new Uint8Array(len));
-  return Array.from(arr, x => chars[x % chars.length]).join('');
-}
-
-async function sha256(plain) {
-  const data = new TextEncoder().encode(plain);
-  return crypto.subtle.digest('SHA-256', data);
-}
-
-function base64urlencode(buf) {
-  return btoa(String.fromCharCode(...new Uint8Array(buf)))
-    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-
-async function loginSpotify() {
-  const verifier = generateRandomString(64);
-  localStorage.setItem('sp_verifier', verifier);
-  const challenge = base64urlencode(await sha256(verifier));
-
-  const authUrl = new URL(`https://accounts.${SP_HOST}/authorize`);
-  authUrl.search = new URLSearchParams({
-    response_type: 'code',
-    client_id: SPOTIFY_CLIENT_ID,
-    scope: SPOTIFY_SCOPES,
-    code_challenge_method: 'S256',
-    code_challenge: challenge,
-    redirect_uri: SPOTIFY_REDIRECT
-  });
-  location.href = authUrl.toString();
-}
-
-async function handleSpotifyCallback() {
-  const params = new URLSearchParams(location.search);
-  const code = params.get('code');
-  const verifier = localStorage.getItem('sp_verifier');
-  if (!code || !verifier) return;
-
-  history.replaceState({}, document.title, SPOTIFY_REDIRECT);
-  try {
-    const res = await fetch(`https://accounts.${SP_HOST}/api/token`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({
-        client_id: SPOTIFY_CLIENT_ID,
-        grant_type: 'authorization_code',
-        code,
-        redirect_uri: SPOTIFY_REDIRECT,
-        code_verifier: verifier
-      })
-    });
-    const data = await res.json();
-    if (data.access_token) {
-      spToken = data.access_token;
-      spExpiry = Date.now() + (data.expires_in - 60) * 1000;
-      save('sp_token', spToken);
-      save('sp_expiry', spExpiry);
-      localStorage.removeItem('sp_verifier');
-      openPanel('music');
-    }
-  } catch {}
-}
-
-async function spotifyFetch(endpoint) {
-  if (!spToken || Date.now() > spExpiry) return null;
-  const res = await fetch(`https://api.${SP_HOST}/v1${endpoint}`, {
-    headers: { Authorization: 'Bearer ' + spToken }
-  });
-  if (res.status === 401) {
-    logoutSpotify();
-    return null;
-  }
-  return res.json();
-}
-
-function logoutSpotify() {
-  spToken = '';
-  spExpiry = 0;
-  save('sp_token', '');
-  save('sp_expiry', 0);
-  updateSpotifyUI();
-}
-
-async function updateSpotifyUI() {
-  const loggedIn = Boolean(spToken && Date.now() < spExpiry);
-  $('#sp-login-btn').hidden = loggedIn;
-  $('#sp-user-bar').hidden = !loggedIn;
-  $('#sp-studio').hidden = !loggedIn;
-
-  if (loggedIn) {
-    const me = await spotifyFetch('/me');
-    if (me && me.display_name) {
-      $('#sp-user-name').textContent = `🟢 ${me.display_name}`;
-    }
-    loadMySpotifyPlaylists();
-  }
-}
-
-function playSpotifyEmbed(type, id, titleForLyrics) {
-  const player = $('#player');
-  player.src = `https://open.${SP_HOST}/embed/${type}/${id}?utm_source=generator&theme=0`;
-  player.hidden = false;
-  if (titleForLyrics && typeof fetchLyrics === 'function') {
-    fetchLyrics(titleForLyrics);
-  }
-}
-
-function renderSpotifyItems(items, type) {
-  const list = $('#sp-results');
-  list.replaceChildren();
-  if (!items || !items.length) {
-    const li = document.createElement('li');
-    li.textContent = 'Không tìm thấy kết quả.';
-    list.append(li);
-    return;
-  }
-
-  items.forEach(item => {
-    if (!item) return;
-    const li = document.createElement('li');
-    const imgUrl = (type === 'track' ? item.album?.images?.[2]?.url : item.images?.[0]?.url) || 'logo.png';
-    const subText = type === 'track'
-      ? item.artists.map(a => a.name).join(', ')
-      : `${item.tracks?.total || 0} bài hát`;
-
-    const img = document.createElement('img');
-    img.src = imgUrl;
-    img.className = 'sp-thumb';
-    img.alt = '';
-
-    const meta = document.createElement('div');
-    meta.className = 'sp-track-meta';
-    meta.innerHTML = `<div class="sp-track-name">${item.name}</div><div class="sp-track-sub">${subText}</div>`;
-
-    li.append(img, meta);
-    li.addEventListener('click', () => {
-      const lyricQuery = type === 'track' ? `${item.name} ${subText}` : item.name;
-      playSpotifyEmbed(type, item.id, lyricQuery);
-    });
-    list.append(li);
-  });
-}
-
-async function searchSpotify(q) {
-  if (!q.trim()) return;
-  $('#sp-tab-search').classList.add('on');
-  $('#sp-tab-playlists').classList.remove('on');
-  const data = await spotifyFetch(`/search?type=track&limit=15&q=${encodeURIComponent(q)}`);
-  if (data && data.tracks && data.tracks.items) renderSpotifyItems(data.tracks.items, 'track');
-}
-
-async function loadMySpotifyPlaylists() {
-  $('#sp-tab-playlists').classList.add('on');
-  $('#sp-tab-search').classList.remove('on');
-  const data = await spotifyFetch('/me/playlists?limit=20');
-  if (data && data.items) renderSpotifyItems(data.items, 'playlist');
-}
-
-$('#sp-login-btn')?.addEventListener('click', loginSpotify);
-$('#sp-logout-btn')?.addEventListener('click', logoutSpotify);
-$('#sp-search-form')?.addEventListener('submit', e => {
-  e.preventDefault();
-  searchSpotify($('#sp-query').value);
-});
-$('#sp-tab-playlists')?.addEventListener('click', loadMySpotifyPlaylists);
-$('#sp-tab-search')?.addEventListener('click', () => {
-  const q = $('#sp-query').value;
-  if (q.trim()) searchSpotify(q);
-});
-
-handleSpotifyCallback().then(updateSpotifyUI);
+applyLanguage(load('lang', 'vi'));
 // 15. TÍCH HỢP YOUTUBE & YOUTUBE MUSIC (OAUTH 2.0)
 const YT_CLIENT_ID = '621846175697-34j5jlq39jlotv3pgm4t3bhg507abdjr.' + ['apps', 'googleusercontent', 'com'].join('.');
 const YT_REDIRECT = 'https://hx2t1.' + ['github', 'io/chill-study-corner/'].join('.');
@@ -1490,15 +1350,30 @@ function handleYouTubeCallback() {
 }
 
 async function youtubeFetch(endpoint) {
-  if (!ytToken || Date.now() > ytExpiry) return null;
-  const res = await fetch(`https://${G_API}/youtube/v3${endpoint}`, {
-    headers: { Authorization: 'Bearer ' + ytToken }
-  });
-  if (res.status === 401) {
+  if (!ytToken || Date.now() > ytExpiry) {
     logoutYouTube();
     return null;
   }
-  return res.json();
+  try {
+    const res = await fetch(`https://${G_API}/youtube/v3${endpoint}`, {
+      headers: { Authorization: 'Bearer ' + ytToken }
+    });
+    if (res.status === 401) {
+      logoutYouTube();
+      return null;
+    }
+    const data = await res.json();
+    if (!res.ok) {
+      showYouTubeMessage(res.status === 403
+        ? 'YouTube từ chối yêu cầu (có thể đã hết lượt trong ngày).'
+        : 'YouTube đang báo lỗi, thử lại sau nha.');
+      return null;
+    }
+    return data;
+  } catch {
+    showYouTubeMessage('Không kết nối được YouTube, kiểm tra mạng nha.');
+    return null;
+  }
 }
 
 function logoutYouTube() {
@@ -1535,6 +1410,15 @@ function playYouTubeEmbed(type, id, titleForLyrics) {
   }
 }
 
+// YouTube trả tiêu đề dạng &amp; &#39; nên cần giải mã
+const decodeText = s => new DOMParser().parseFromString(s || '', 'text/html').documentElement.textContent;
+
+function showYouTubeMessage(text) {
+  const li = document.createElement('li');
+  li.textContent = text;
+  $('#yt-results').replaceChildren(li);
+}
+
 function renderYouTubeItems(items, type) {
   const list = $('#yt-results');
   list.replaceChildren();
@@ -1560,10 +1444,16 @@ function renderYouTubeItems(items, type) {
 
     const meta = document.createElement('div');
     meta.className = 'sp-track-meta';
-    meta.innerHTML = `<div class="sp-track-name">${snip.title}</div><div class="sp-track-sub">${sub}</div>`;
+    const title = decodeText(snip.title);
+    [['sp-track-name', title], ['sp-track-sub', decodeText(sub)]].forEach(([cls, text]) => {
+      const div = document.createElement('div');
+      div.className = cls;
+      div.textContent = text;
+      meta.append(div);
+    });
 
     li.append(img, meta);
-    li.addEventListener('click', () => playYouTubeEmbed(type, id, snip.title));
+    li.addEventListener('click', () => playYouTubeEmbed(type, id, title));
     list.append(li);
   });
 }
