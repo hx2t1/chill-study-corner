@@ -656,3 +656,4 @@ input[type=range] { width: 48%; min-width: 90px; accent-color: var(--accent); cu
 .lyrics-offset { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; }
 .lyrics-offset .button { min-height: 30px; padding: 4px 10px; font-size: 11px; }
 .sp-results { overflow-x: hidden; }
+.lyric-sync { width: 100%; margin-bottom: 8px; min-height: 34px; font-size: 12px; }

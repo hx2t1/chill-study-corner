@@ -620,7 +620,8 @@ async function fetchLyrics(query, duration = 0) {
     // ưu tiên bản lời có độ dài gần với bài đang phát nhất
     const gap = x => duration ? Math.abs((x.duration || 0) - duration) : 0;
     const hit = data.filter(x => x.syncedLyrics).sort((a, b) => gap(a) - gap(b))[0] || data.find(x => x.plainLyrics);
-    setLyricOffset(0);
+    setSyncing(false);
+    setLyricOffset(load(offsetKey(), 0));
 
     if (!hit) {
       lyricsBody.innerHTML = `<p class="lyric-placeholder">${t('lyrics_hint')}</p>`;
@@ -636,7 +637,13 @@ async function fetchLyrics(query, duration = 0) {
         p.textContent = line.text;
         p.dataset.idx = i;
         p.addEventListener('click', () => {
-          seekActive(line.time - lyricOffset);
+          const time = activeTime();
+          if (syncing && time !== undefined) {
+            setLyricOffset(line.time - time);
+            save(offsetKey(), lyricOffset);
+            setSyncing(false);
+            syncLyricsTime(time);
+          } else seekActive(line.time - lyricOffset);
         });
         lyricsBody.append(p);
       });
@@ -661,13 +668,24 @@ $('#lyrics-query')?.addEventListener('keydown', e => {
 });
 
 let lyricOffset = 0;
+// Độ lệch được nhớ riêng cho từng bài
+const offsetKey = () => 'offset:' + (activeSource === 'yt' ? ytLastVideo : $('#lyrics-song-title').textContent);
+let syncing = false;
+function setSyncing(on) {
+  syncing = on;
+  $('#lyric-sync').classList.toggle('on', on);
+  $('#lyric-sync').textContent = on ? 'Giờ bấm vào câu đang hát' : 'Khớp lời';
+}
+$('#lyric-sync').addEventListener('click', () => setSyncing(!syncing));
+const activeTime = () => activeSource === 'yt' ? ytPlayer?.getCurrentTime?.() : activeSource === 'local' ? $('#song').currentTime : undefined;
+
 function setLyricOffset(value) {
   lyricOffset = value;
   activeLyricIdx = -1;
   $('#lyric-offset').textContent = `${value > 0 ? '+' : ''}${value.toFixed(1)}s`;
 }
-$('#lyric-sooner').addEventListener('click', () => setLyricOffset(lyricOffset + 0.5));
-$('#lyric-later').addEventListener('click', () => setLyricOffset(lyricOffset - 0.5));
+$('#lyric-sooner').addEventListener('click', () => { setLyricOffset(lyricOffset + 0.5); save(offsetKey(), lyricOffset); });
+$('#lyric-later').addEventListener('click', () => { setLyricOffset(lyricOffset - 0.5); save(offsetKey(), lyricOffset); });
 
 function syncLyricsTime(time) {
   const currentTime = time + lyricOffset;
