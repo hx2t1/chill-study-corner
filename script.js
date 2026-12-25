@@ -771,7 +771,10 @@ function onYouTubeState(event) {
     if (info.video_id && info.video_id !== ytLastVideo) {
       ytLastVideo = info.video_id;
       ytPlayed.add(info.video_id);
-      fetchLyrics(info.title, ytPlayer.getDuration());
+      // kênh "Ca sĩ - Topic" chỉ ghi tên bài, nên thêm tên ca sĩ để tìm đúng lời
+      const topic = / - Topic$/.test(info.author || '');
+      const query = topic ? `${info.author.replace(/ - Topic$/, '')} ${info.title}` : info.title;
+      fetchLyrics(query, ytPlayer.getDuration());
     }
   }
   if (event.data === 0) { // hết bài
