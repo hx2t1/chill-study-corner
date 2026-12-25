@@ -132,7 +132,7 @@ body.in-intro .app-layer {
   opacity: 0.8;
 }
 
-/* MINI PLAYER NHỎ GỌN BÊN PHẢI (VỊ TRÍ ẢNH 5) */
+/* MINI PLAYER NHỎ GỌN BÊN PHẢI */
 .mini-player {
   position: fixed;
   right: 22px;
@@ -169,27 +169,8 @@ body.in-intro .app-layer {
 .mp-btns button {
   border: 0;
   background: rgba(255, 255, 255, 0.14);
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  font-size: 11px;
-  display: grid;
-  place-items: center;
-  transition: transform 0.18s, background 0.18s;
-}
-.mp-btns button:hover { background: rgba(255, 255, 255, 0.28); transform: scale(1.08); }
-.mp-btns .mp-play {
-  background: linear-gradient(135deg, #b6eaff, #78c9f4);
-  color: #102642;
-  font-weight: 800;
-  width: 31px;
-  height: 31px;
-}
-/* CUSTOM LIQUID GLASS DROPDOWN (THAY THẾ SELECT MẶC ĐỊNH) */
-.glass-select {
-  position: relative;
-  display: inline-block;
-}
+  width: 28px;/* CUSTOM LIQUID GLASS DROPDOWN */
+.glass-select { position: relative; display: inline-block; }
 
 .gs-trigger {
   display: inline-flex;
@@ -208,6 +189,17 @@ body.in-intro .app-layer {
 .gs-trigger:hover { background: #ffffff26; }
 .gs-trigger i { font-style: normal; opacity: .75; font-size: 11px; transition: transform .25s ease; }
 .glass-select.open .gs-trigger i { transform: rotate(180deg); }
+
+.lang-pill {
+  padding: 6px 14px;
+  min-height: 32px;
+  font-size: 12px;
+  border-radius: 99px;
+  border: 1px solid #ffffff28;
+  background: #ffffff12;
+  color: var(--fg);
+  backdrop-filter: blur(8px);
+}
 
 .gs-menu {
   position: absolute;
@@ -300,6 +292,22 @@ main { width: 100%; max-width: 540px; display: grid; grid-template-columns: 1fr;
 
 .panel { padding: 24px; min-width: 0; animation: panel-in .4s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes panel-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  height: 28px;
+  border-radius: 50%;
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.18s, background 0.18s;
+}
+.mp-btns button:hover { background: rgba(255, 255, 255, 0.28); transform: scale(1.08); }
+.mp-btns .mp-play {
+  background: linear-gradient(135deg, #b6eaff, #78c9f4);
+  color: #102642;
+  font-weight: 800;
+  width: 31px;
+  height: 31px;
+}
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
 .kicker { display: block; color: var(--muted); opacity: .75; margin-bottom: 3px; font-size: 9px; }
 h2 { font-size: 21px; line-height: 1.25; margin: 0; font-weight: 800; letter-spacing: -.03em; }
@@ -340,7 +348,7 @@ h2 { font-size: 21px; line-height: 1.25; margin: 0; font-weight: 800; letter-spa
 .button.on { background: #ffffff35; border-color: var(--accent); }
 #go.running { background: linear-gradient(135deg, #ffd7a4, #ffad9e); color: #482b30; }
 
-/* CON LĂN CUỘN CHUỘT CHỈNH SỐ PHÚT (WHEEL PICKER + ANIMATION) */
+/* CON LĂN CUỘN CHUỘT CHỈNH SỐ PHÚT */
 .duration-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
 .field { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
 
@@ -354,134 +362,75 @@ h2 { font-size: 21px; line-height: 1.25; margin: 0; font-weight: 800; letter-spa
   user-select: none;
   transition: background .2s, border-color .2s, transform .2s;
 }
-.wheel-card:hover {
-  background: #ffffff18;
-  border-color: rgba(131, 217, 255, 0.45);
-}
-.wheel-card > span {
-  display: block;
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 6px;
-}
+.wheel-card:hover { background: #ffffff18; border-color: rgba(131, 217, 255, 0.45); }
+.wheel-card > span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 6px; }
 
-.wheel-box {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
+.wheel-box { display: flex; align-items: center; gap: 7px; }
 .wheel-step {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1px solid #ffffff28;
-  background: #ffffff14;
-  font-size: 14px;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  line-height: 1;
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid #ffffff28; background: #ffffff14;
+  font-size: 14px; font-weight: 700; display: grid; place-items: center; padding: 0; line-height: 1;
   transition: background .15s, transform .15s;
 }
 .wheel-step:hover { background: #ffffff2e; transform: scale(1.1); }
 .wheel-step:active { transform: scale(0.92); }
 
-.wheel-viewport {
-  min-width: 34px;
-  height: 28px;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-
-.wheel-num {
-  display: inline-block;
-  font-size: 21px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
-
+.wheel-viewport { min-width: 34px; height: 28px; overflow: hidden; display: grid; place-items: center; }
+.wheel-num { display: inline-block; font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
 .wheel-num.roll-up { animation: rollUp .22s cubic-bezier(.22, 1, .36, 1); }
 .wheel-num.roll-down { animation: rollDown .22s cubic-bezier(.22, 1, .36, 1); }
 
-@keyframes rollUp {
-  0% { opacity: 0; transform: translateY(14px) scale(0.85); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes rollDown {
-  0% { opacity: 0; transform: translateY(-14px) scale(0.85); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
+@keyframes rollUp { 0% { opacity: 0; transform: translateY(14px) scale(0.85); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes rollDown { 0% { opacity: 0; transform: translateY(-14px) scale(0.85); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
 .wheel-box small { color: var(--muted); opacity: .75; margin-left: auto; }
+
+/* YOUTUBE / SPOTIFY DIRECT CONNECT UI */
+.sp-connect-box { margin-bottom: 12px; }
+.yt-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #ff4b4b, #e60023) !important;
+  color: #ffffff !important;
+  font-weight: 800;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3) !important;
+  box-shadow: 0 6px 20px rgba(230, 0, 35, 0.35);
+}
+.sp-user-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 14px; border-radius: 16px;
+  background: rgba(230, 0, 35, 0.18);
+  border: 1px solid rgba(255, 75, 75, 0.45);
+  font-size: 13px; font-weight: 700;
+}
+.sp-user-bar .button { min-height: 30px; padding: 4px 12px; font-size: 11px; }
+.sp-studio { margin-top: 10px; }
+.sp-studio .button.soft { min-height: 32px; padding: 5px 12px; font-size: 12px; }
+
+.sp-results li {
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+  cursor: pointer; transition: background 0.18s, transform 0.18s;
+}
+.sp-results li:hover { background: rgba(255, 255, 255, 0.18); transform: translateX(3px); }
+.sp-thumb { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex: none; }
+.sp-track-meta { flex: 1; min-width: 0; }
+.sp-track-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-track-sub { font-size: 11px; color: var(--muted); opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-link-fallback { margin-top: 8px; }
 /* KHUNG LỜI BÀI HÁT BÊN PHẢI (SPOTIFY STYLE) */
 .lyrics-card {
-  width: 340px;
-  max-width: 100%;
-  flex: 0 0 340px;
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  max-height: 520px;
+  width: 340px; max-width: 100%; flex: 0 0 340px; padding: 22px;
+  display: flex; flex-direction: column; max-height: 520px;
   animation: panel-in .4s cubic-bezier(.2, .8, .2, 1) both;
 }
-
-.lyrics-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.lyrics-header h3 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 800;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 240px;
-}
-
-.lyrics-close {
-  border: 0;
-  background: #ffffff18;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  font-size: 16px;
-  display: grid;
-  place-items: center;
-}
-
-.lyrics-search-row {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-
-.lyrics-search-row input {
-  flex: 1;
-  padding: 7px 11px !important;
-  font-size: 12px;
-}
-
-.lyrics-search-row .button {
-  min-height: 34px;
-  padding: 6px 12px;
-  font-size: 12px;
-}
+.lyrics-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.lyrics-header h3 { margin: 0; font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
+.lyrics-close { border: 0; background: #ffffff18; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; display: grid; place-items: center; }
+.lyrics-search-row { display: flex; gap: 6px; margin-bottom: 12px; }
+.lyrics-search-row input { flex: 1; padding: 7px 11px !important; font-size: 12px; }
+.lyrics-search-row .button { min-height: 34px; padding: 6px 12px; font-size: 12px; }
 
 .lyrics-body {
-  flex: 1;
-  overflow-y: auto;
-  padding: 14px 6px;
-  scroll-behavior: smooth;
+  flex: 1; overflow-y: auto; padding: 14px 6px; scroll-behavior: smooth;
   mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
   -webkit-mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
   scrollbar-width: none;
@@ -489,52 +438,19 @@ h2 { font-size: 21px; line-height: 1.25; margin: 0; font-weight: 800; letter-spa
 .lyrics-body::-webkit-scrollbar { display: none; }
 
 .lyric-line {
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.5;
-  margin: 12px 0;
-  color: var(--fg);
-  opacity: 0.35;
-  transform-origin: left center;
-  transform: scale(0.96);
+  font-size: 15px; font-weight: 600; line-height: 1.5; margin: 12px 0; color: var(--fg);
+  opacity: 0.35; transform-origin: left center; transform: scale(0.96);
   transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease, text-shadow 0.35s ease;
   cursor: pointer;
 }
-
 .lyric-line:hover { opacity: 0.7; }
-
-.lyric-line.active {
-  opacity: 1;
-  font-weight: 800;
-  transform: scale(1.04);
-  color: #ffffff;
-  text-shadow: 0 0 18px var(--accent);
-}
-
-.lyric-line.plain {
-  opacity: 0.85;
-  transform: none;
-  cursor: default;
-  font-size: 14px;
-  margin: 8px 0;
-}
-
-.lyric-placeholder {
-  text-align: center;
-  font-size: 13px;
-  color: var(--muted);
-  opacity: 0.75;
-  margin: 40px 10px;
-}
+.lyric-line.active { opacity: 1; font-weight: 800; transform: scale(1.04); color: #ffffff; text-shadow: 0 0 18px var(--accent); }
+.lyric-line.plain { opacity: 0.85; transform: none; cursor: default; font-size: 14px; margin: 8px 0; }
+.lyric-placeholder { text-align: center; font-size: 13px; color: var(--muted); opacity: 0.75; margin: 40px 10px; }
 
 input:not([type=range]):not([type=checkbox]) {
-  min-width: 0;
-  color: var(--fg);
-  background: #ffffff15;
-  border: 1px solid #ffffff2a;
-  border-radius: 14px;
-  padding: 10px 13px;
-  outline: none;
+  min-width: 0; color: var(--fg); background: #ffffff15; border: 1px solid #ffffff2a;
+  border-radius: 14px; padding: 10px 13px; outline: none;
 }
 input::placeholder { color: var(--muted); opacity: .65; }
 input:focus { border-color: #a7e4ff !important; box-shadow: 0 0 0 3px #83d9ff20; }
@@ -558,14 +474,11 @@ iframe { width: 100%; height: 352px; border: 0; border-radius: 18px; margin-top:
 
 /* CUSTOM LIQUID GLASS AUDIO PLAYER */
 .glass-player {
-  margin: 14px 0;
-  padding: 16px;
-  border-radius: 22px;
+  margin: 14px 0; padding: 16px; border-radius: 22px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
   border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 25px rgba(0, 0, 0, 0.15);
 }
-
 .gp-top { display: flex; align-items: center; gap: 12px; }
 .gp-disc {
   width: 46px; height: 46px; border-radius: 50%;
@@ -599,12 +512,10 @@ iframe { width: 100%; height: 352px; border: 0; border-radius: 18px; margin-top:
 .gp-vol { display: flex; align-items: center; gap: 6px; font-size: 13px; }
 .gp-vol input[type=range] { width: 75px; min-width: 60px; }
 
-/* NÚT CHỌN FILE KÍNH MỜ ĐA NGÔN NGỮ */
 .file-field { display: flex; flex-direction: column; gap: 9px; padding: 13px; margin: 10px 0; border: 1px dashed #ffffff48; border-radius: 16px; color: var(--muted); font-size: 13px; background: #ffffff06; cursor: pointer; }
 .file-btn-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .file-fake-btn { min-height: 34px; padding: 6px 14px; font-size: 12px; flex: none; }
 .file-btn-row small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .85; }
-
 .range-field { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0; font-size: 13px; color: var(--fg); }
 input[type=range] { width: 48%; min-width: 90px; accent-color: var(--accent); cursor: pointer; }
 .check-field { display: flex; align-items: center; gap: 9px; margin: 14px 0; font-size: 13px; cursor: pointer; }
@@ -629,20 +540,12 @@ input[type=range] { width: 48%; min-width: 90px; accent-color: var(--accent); cu
 
 /* Dock điều hướng */
 .dock {
-  position: fixed;
-  z-index: 10;
-  left: 50%;
+  position: fixed; z-index: 10; left: 50%;
   bottom: calc(14px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 7px;
-  width: max-content;
-  max-width: calc(100% - 20px);
-  overflow-x: auto;
-  border-radius: 24px;
-  background: rgba(var(--glass-rgb) / .18);
+  display: flex; align-items: center; gap: 4px; padding: 7px;
+  width: max-content; max-width: calc(100% - 20px); overflow-x: auto;
+  border-radius: 24px; background: rgba(var(--glass-rgb) / .18);
   box-shadow: 0 12px 40px #0004, inset 0 1px 0 #ffffff50;
   scrollbar-width: none;
 }
@@ -757,199 +660,3 @@ input[type=range] { width: 48%; min-width: 90px; accent-color: var(--accent); cu
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
   .sticker { animation: none; }
 }
-.lang-pill {
-  padding: 6px 14px;
-  min-height: 32px;
-  font-size: 12px;
-  border-radius: 99px;
-  border: 1px solid #ffffff28;
-  background: #ffffff12;
-  color: var(--fg);
-  backdrop-filter: blur(8px);
-}
-// 16. TÍCH HỢP SPOTIFY OAUTH 2.0 PKCE (PHẦN 1: XÁC THỰC ĐĂNG NHẬP)
-const SPOTIFY_CLIENT_ID = 'DAN_MA_CLIENT_ID_CUA_BAN_VAO_DAY';
-const SP_HOST = ['spotify', 'com'].join('.');
-const SPOTIFY_REDIRECT = 'https://hx2t1.' + ['github', 'io/chill-study-corner/'].join('.');
-const SPOTIFY_SCOPES = 'user-read-private playlist-read-private playlist-read-collaborative';
-
-let spToken = load('sp_token', '');
-let spExpiry = load('sp_expiry', 0);
-
-function generateRandomString(len) {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-  const arr = crypto.getRandomValues(new Uint8Array(len));
-  return Array.from(arr, x => chars[x % chars.length]).join('');
-}
-
-async function sha256(plain) {
-  const data = new TextEncoder().encode(plain);
-  return crypto.subtle.digest('SHA-256', data);
-}
-
-function base64urlencode(buf) {
-  return btoa(String.fromCharCode(...new Uint8Array(buf)))
-    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-
-async function loginSpotify() {
-  if (!SPOTIFY_CLIENT_ID || SPOTIFY_CLIENT_ID.includes('DAN_MA')) {
-    $('#msg').textContent = 'Bạn chưa dán SPOTIFY_CLIENT_ID vào file script.js!';
-    return;
-  }
-  const verifier = generateRandomString(64);
-  localStorage.setItem('sp_verifier', verifier);
-  const challenge = base64urlencode(await sha256(verifier));
-
-  const authUrl = new URL(`https://accounts.${SP_HOST}/authorize`);
-  authUrl.search = new URLSearchParams({
-    response_type: 'code',
-    client_id: SPOTIFY_CLIENT_ID,
-    scope: SPOTIFY_SCOPES,
-    code_challenge_method: 'S256',
-    code_challenge: challenge,
-    redirect_uri: SPOTIFY_REDIRECT
-  });
-  location.href = authUrl.toString();
-}
-
-async function handleSpotifyCallback() {
-  const params = new URLSearchParams(location.search);
-  const code = params.get('code');
-  const verifier = localStorage.getItem('sp_verifier');
-  if (!code || !verifier) return;
-
-  history.replaceState({}, document.title, SPOTIFY_REDIRECT);
-  try {
-    const res = await fetch(`https://accounts.${SP_HOST}/api/token`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({
-        client_id: SPOTIFY_CLIENT_ID,
-        grant_type: 'authorization_code',
-        code,
-        redirect_uri: SPOTIFY_REDIRECT,
-        code_verifier: verifier
-      })
-    });
-    const data = await res.json();
-    if (data.access_token) {
-      spToken = data.access_token;
-      spExpiry = Date.now() + (data.expires_in - 60) * 1000;
-      save('sp_token', spToken);
-      save('sp_expiry', spExpiry);
-      localStorage.removeItem('sp_verifier');
-      openPanel('music');
-    }
-  } catch {}
-}
-// TÍCH HỢP SPOTIFY (PHẦN 2: TÌM KIẾM, PLAYLIST & PHÁT NHẠC)
-async function spotifyFetch(endpoint) {
-  if (!spToken || Date.now() > spExpiry) return null;
-  const res = await fetch(`https://api.${SP_HOST}/v1${endpoint}`, {
-    headers: { Authorization: 'Bearer ' + spToken }
-  });
-  if (res.status === 401) {
-    logoutSpotify();
-    return null;
-  }
-  return res.json();
-}
-
-function logoutSpotify() {
-  spToken = '';
-  spExpiry = 0;
-  save('sp_token', '');
-  save('sp_expiry', 0);
-  updateSpotifyUI();
-}
-
-async function updateSpotifyUI() {
-  const loggedIn = Boolean(spToken && Date.now() < spExpiry);
-  $('#sp-login-btn').hidden = loggedIn;
-  $('#sp-user-bar').hidden = !loggedIn;
-  $('#sp-studio').hidden = !loggedIn;
-
-  if (loggedIn) {
-    const me = await spotifyFetch('/me');
-    if (me && me.display_name) {
-      $('#sp-user-name').textContent = `🟢 ${me.display_name}`;
-    }
-    loadMySpotifyPlaylists();
-  }
-}
-
-function playSpotifyEmbed(type, id, titleForLyrics) {
-  const player = $('#player');
-  player.src = `https://open.${SP_HOST}/embed/${type}/${id}?utm_source=generator&theme=0`;
-  player.hidden = false;
-  if (titleForLyrics && typeof fetchLyrics === 'function') {
-    fetchLyrics(titleForLyrics);
-  }
-}
-
-function renderSpotifyItems(items, type) {
-  const list = $('#sp-results');
-  list.replaceChildren();
-  if (!items || !items.length) {
-    const li = document.createElement('li');
-    li.textContent = 'Không tìm thấy kết quả.';
-    list.append(li);
-    return;
-  }
-
-  items.forEach(item => {
-    if (!item) return;
-    const li = document.createElement('li');
-    const imgUrl = (type === 'track' ? item.album?.images?.[2]?.url : item.images?.[0]?.url) || 'logo.png';
-    const subText = type === 'track'
-      ? item.artists.map(a => a.name).join(', ')
-      : `${item.tracks?.total || 0} bài hát`;
-
-    const img = document.createElement('img');
-    img.src = imgUrl;
-    img.className = 'sp-thumb';
-    img.alt = '';
-
-    const meta = document.createElement('div');
-    meta.className = 'sp-track-meta';
-    meta.innerHTML = `<div class="sp-track-name">${item.name}</div><div class="sp-track-sub">${subText}</div>`;
-
-    li.append(img, meta);
-    li.addEventListener('click', () => {
-      const lyricQuery = type === 'track' ? `${item.name} ${subText}` : item.name;
-      playSpotifyEmbed(type, item.id, lyricQuery);
-    });
-    list.append(li);
-  });
-}
-
-async function searchSpotify(q) {
-  if (!q.trim()) return;
-  $('#sp-tab-search').classList.add('on');
-  $('#sp-tab-playlists').classList.remove('on');
-  const data = await spotifyFetch(`/search?type=track&limit=15&q=${encodeURIComponent(q)}`);
-  if (data && data.tracks && data.tracks.items) renderSpotifyItems(data.tracks.items, 'track');
-}
-
-async function loadMySpotifyPlaylists() {
-  $('#sp-tab-playlists').classList.add('on');
-  $('#sp-tab-search').classList.remove('on');
-  const data = await spotifyFetch('/me/playlists?limit=20');
-  if (data && data.items) renderSpotifyItems(data.items, 'playlist');
-}
-
-$('#sp-login-btn')?.addEventListener('click', loginSpotify);
-$('#sp-logout-btn')?.addEventListener('click', logoutSpotify);
-$('#sp-search-form')?.addEventListener('submit', e => {
-  e.preventDefault();
-  searchSpotify($('#sp-query').value);
-});
-$('#sp-tab-playlists')?.addEventListener('click', loadMySpotifyPlaylists);
-$('#sp-tab-search')?.addEventListener('click', () => {
-  const q = $('#sp-query').value;
-  if (q.trim()) searchSpotify(q);
-});
-
-handleSpotifyCallback().then(updateSpotifyUI);
-

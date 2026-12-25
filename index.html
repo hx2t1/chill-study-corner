@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chill Study Corner — Liquid Glass</title>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="in-intro">
@@ -43,7 +44,7 @@
     <span id="viz-label" class="viz-label">CHILL WAVE</span>
   </div>
 
-  <!-- MINI PLAYER NHỎ GỌN BÊN PHẢI (VỊ TRÍ ẢNH 5) -->
+  <!-- MINI PLAYER NHỎ GỌN BÊN PHẢI -->
   <div id="mini-player" class="mini-player glass app-layer" hidden>
     <div id="mp-disc" class="mp-disc">♫</div>
     <div class="mp-meta">
@@ -53,7 +54,7 @@
     <div class="mp-btns">
       <button id="mp-prev" type="button" aria-label="Bài trước">⏮</button>
       <button id="mp-play" type="button" class="mp-play" aria-label="Phát / Tạm dừng">▶</button>
-      <button id="mp-next" type="button" aria-label="Bài tiếp">⏭</button>
+      <button id="mp-next" type="button" class="mp-next" aria-label="Bài tiếp">⏭</button>
     </div>
   </div>
 
@@ -72,7 +73,22 @@
           <i></i>
           <span id="stats">0 phiên · 0 phút</span>
         </div>
-        <div class="glass-select" data-select="lang"><button type="button" class="gs-trigger"><span class="gs-label">🇻🇳 Tiếng Việt</span><i>▾</i></button><div class="gs-menu glass"><button type="button" data-val="vi">🇻🇳 Tiếng Việt</button><button type="button" data-val="en">🇬🇧 English</button><button type="button" data-val="zh">🇨🇳 中文</button><button type="button" data-val="ru">🇷🇺 Русский</button><button type="button" data-val="fr">🇫🇷 Français</button><button type="button" data-val="es">🇪🇸 Español</button><button type="button" data-val="pt">🇵🇹 Português</button></div></div>
+        <div class="glass-select" data-select="lang">
+          <button type="button" class="gs-trigger lang-pill">
+            <span class="gs-label">🇻🇳 Tiếng Việt</span>
+            <i>▾</i>
+          </button>
+          <div class="gs-menu glass">
+            <button type="button" data-val="vi" class="on">🇻🇳 Tiếng Việt</button>
+            <button type="button" data-val="en">🇬🇧 English</button>
+            <button type="button" data-val="zh">🇨🇳 中文</button>
+            <button type="button" data-val="ru">🇷🇺 Русский</button>
+            <button type="button" data-val="fr">🇫🇷 Français</button>
+            <button type="button" data-val="es">🇪🇸 Español</button>
+            <button type="button" data-val="pt">🇵🇹 Português</button>
+          </div>
+          <input id="lang" type="hidden" value="vi" />
+        </div>
       </div>
     </div>
 
@@ -87,7 +103,7 @@
 
   <div class="workspace app-layer">
     <main>
-      <!-- 1. GIỜ HỌC (POMODORO VỚI CON LĂN CUỘN SỐ MƯỢT) -->
+      <!-- 1. GIỜ HỌC (POMODORO) -->
       <section id="p-timer" class="glass panel">
         <div class="section-heading">
           <div>
@@ -142,6 +158,7 @@
           </div>
         </div>
       </section>
+
       <!-- 2. VIỆC CẦN HỌC (TO-DO) -->
       <section id="p-todo" class="glass panel" hidden>
         <div class="section-heading">
@@ -160,7 +177,7 @@
         <ul id="list" class="clean-list"></ul>
         <p class="helper" data-i18n="todo_hint">Hoàn thành từng việc nhỏ cũng là tiến bộ rồi.</p>
       </section>
-      <!-- 3. NHẠC TRỰC TUYẾN (SPOTIFY CONNECT + EMBED) -->
+      <!-- 3. NHẠC TRỰC TUYẾN (YOUTUBE & YOUTUBE MUSIC CONNECT) -->
       <section id="p-music" class="glass panel" hidden>
         <div class="section-heading">
           <div>
@@ -170,19 +187,37 @@
           <div class="heading-icon">♫</div>
         </div>
 
-        <!-- TÌM KIẾM YOUTUBE -->
-        <form id="yt-search-form" class="row task-form">
-          <input id="yt-query" type="text" data-i18n-ph="yt_ph" placeholder="Tìm bài hát, nghệ sĩ..." autocomplete="off" />
-          <button type="submit" class="button primary" data-i18n="yt_btn">Tìm</button>
-        </form>
-        <p id="yt-status" class="helper" role="status"></p>
-        <ul id="yt-results" class="clean-list"></ul>
+        <!-- KHU VỰC LIÊN KẾT YOUTUBE / YOUTUBE MUSIC -->
+        <div class="sp-connect-box">
+          <button id="yt-login-btn" type="button" class="button yt-btn">
+            <span>▶ Liên kết YouTube / YouTube Music</span>
+          </button>
+          <div id="yt-user-bar" class="sp-user-bar yt-user-bar" hidden>
+            <span id="yt-user-name">🔴 Đã kết nối YouTube</span>
+            <button id="yt-logout-btn" type="button" class="button soft">Ngắt kết nối</button>
+          </div>
+        </div>
 
-        <!-- DÁN LINK THỦ CÔNG (DỰ PHÒNG) -->
+        <!-- TÌM KIẾM & PLAYLIST YOUTUBE (HIỆN KHI ĐÃ ĐĂNG NHẬP) -->
+        <div id="yt-studio" class="sp-studio" hidden>
+          <form id="yt-search-form" class="row task-form">
+            <input id="yt-query" type="text" placeholder="Tìm bài hát, playlist trên YouTube Music..." autocomplete="off" />
+            <button type="submit" class="button primary">Tìm</button>
+          </form>
+
+          <div class="row" style="gap: 6px; margin-bottom: 8px;">
+            <button id="yt-tab-search" type="button" class="button soft on">Kết quả tìm kiếm</button>
+            <button id="yt-tab-playlists" type="button" class="button soft">Playlist của tôi</button>
+          </div>
+
+          <ul id="yt-results" class="clean-list sp-results"></ul>
+        </div>
+
+        <!-- DÁN LINK THỦ CÔNG (SPOTIFY / YOUTUBE) -->
         <details class="sp-link-fallback">
-          <summary class="helper" style="cursor:pointer;">Hoặc dán link YouTube thủ công</summary>
+          <summary class="helper" style="cursor:pointer;">Hoặc dán link YouTube / Spotify thủ công</summary>
           <form id="music" class="row task-form" style="margin-top:8px;">
-            <input id="link" type="url" data-i18n-ph="music_ph" placeholder="Dán link YouTube..." />
+            <input id="link" type="url" data-i18n-ph="music_ph" placeholder="Dán link YouTube hoặc Spotify..." />
             <button type="submit" class="button primary" data-i18n="open_btn">Mở</button>
           </form>
         </details>
@@ -198,7 +233,8 @@
         <iframe id="player" hidden allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
 
         <div class="row link-row">
-          <a href="https://music.youtube.com" target="_blank" rel="noopener" class="button soft">YouTube Music ↗</a>
+          <a href="https://youtube.com" target="_blank" rel="noopener" class="button soft">YouTube Music ↗</a>
+          <a href="https://spotify.com" target="_blank" rel="noopener" class="button soft">Spotify ↗</a>
         </div>
       </section>
 

@@ -24,7 +24,7 @@ const I18N = {
     reset: 'Đặt lại', swap: 'Học / nghỉ', study_lbl: 'Học', rest_lbl: 'Nghỉ', min: 'phút',
     todo_title: 'Việc cần học', todo_ph: 'Hôm nay bạn muốn hoàn thành gì?', add_btn: 'Thêm',
     todo_hint: 'Hoàn thành từng việc nhỏ cũng là tiến bộ rồi.',
-    music_title: 'Nhạc', music_ph: 'Dán link YouTube...', open_btn: 'Mở',
+    music_title: 'Nhạc', music_ph: 'Dán link YouTube hoặc Spotify...', open_btn: 'Mở',
     show_lyrics: 'Hiện lời bài hát (Spotify Style)',
     playlist_title: 'Danh sách nhạc', pick_songs: 'Chọn file nhạc từ máy (.mp3, .wav, .ogg...)',
     no_song: 'Chưa chọn bài hát', shuffle: '🔀 Ngẫu nhiên',
@@ -54,7 +54,7 @@ const I18N = {
     reset: 'Reset', swap: 'Study / Break', study_lbl: 'Focus', rest_lbl: 'Break', min: 'min',
     todo_title: 'To-Do List', todo_ph: 'What do you want to accomplish today?', add_btn: 'Add',
     todo_hint: 'Small steps every day lead to big progress.',
-    music_title: 'Music', music_ph: 'Paste YouTube link...', open_btn: 'Open',
+    music_title: 'Music', music_ph: 'Paste YouTube or Spotify link...', open_btn: 'Open',
     show_lyrics: 'Show Lyrics (Spotify Style)',
     playlist_title: 'My Playlist', pick_songs: 'Pick audio files from device (.mp3, .wav...)',
     no_song: 'No track selected', shuffle: '🔀 Shuffle',
@@ -84,7 +84,7 @@ const I18N = {
     reset: '重置', swap: '学习 / 休息', study_lbl: '专注', rest_lbl: '休息', min: '分钟',
     todo_title: '学习清单', todo_ph: '今天想完成什么目标？', add_btn: '添加',
     todo_hint: '每天完成一点点就是进步。',
-    music_title: '音乐', music_ph: '粘贴 YouTube 链接...', open_btn: '打开',
+    music_title: '音乐', music_ph: '粘贴 YouTube 或 Spotify 链接...', open_btn: '打开',
     show_lyrics: '显示歌词 (Spotify 风格)',
     playlist_title: '本地歌单', pick_songs: '选择本地音频文件 (.mp3, .wav...)',
     no_song: '未选择歌曲', shuffle: '🔀 随机播放',
@@ -114,7 +114,7 @@ const I18N = {
     reset: 'Сброс', swap: 'Учёба / Отдых', study_lbl: 'Учёба', rest_lbl: 'Отдых', min: 'мин',
     todo_title: 'Задачи', todo_ph: 'Что планируешь сделать сегодня?', add_btn: 'Добавить',
     todo_hint: 'Маленькие шаги ведут к большому результату.',
-    music_title: 'Музыка', music_ph: 'Вставьте ссылку YouTube...', open_btn: 'Открыть',
+    music_title: 'Музыка', music_ph: 'Вставьте ссылку YouTube или Spotify...', open_btn: 'Открыть',
     show_lyrics: 'Показать текст песни',
     playlist_title: 'Плейлист', pick_songs: 'Выберите аудиофайлы (.mp3, .wav...)',
     no_song: 'Трек не выбран', shuffle: '🔀 Перемешать',
@@ -146,7 +146,7 @@ Object.assign(I18N, {
     reset: 'Réinitialiser', swap: 'Étude / Pause', study_lbl: 'Étude', rest_lbl: 'Pause', min: 'min',
     todo_title: 'Tâches', todo_ph: 'Que veux-tu accomplir aujourd’hui ?', add_btn: 'Ajouter',
     todo_hint: 'Chaque petit pas compte.',
-    music_title: 'Musique', music_ph: 'Coller un lien YouTube...', open_btn: 'Ouvrir',
+    music_title: 'Musique', music_ph: 'Coller un lien YouTube ou Spotify...', open_btn: 'Ouvrir',
     show_lyrics: 'Afficher les paroles',
     playlist_title: 'Playlist', pick_songs: 'Choisir des fichiers audio (.mp3, .wav...)',
     no_song: 'Aucune piste', shuffle: '🔀 Aléatoire',
@@ -176,7 +176,7 @@ Object.assign(I18N, {
     reset: 'Reiniciar', swap: 'Estudio / Pausa', study_lbl: 'Estudio', rest_lbl: 'Descanso', min: 'min',
     todo_title: 'Tareas', todo_ph: '¿Qué quieres lograr hoy?', add_btn: 'Añadir',
     todo_hint: 'Paso a paso se llega lejos.',
-    music_title: 'Música', music_ph: 'Pega un enlace de YouTube...', open_btn: 'Abrir',
+    music_title: 'Música', music_ph: 'Pega un enlace de YouTube o Spotify...', open_btn: 'Abrir',
     show_lyrics: 'Mostrar letra (Estilo Spotify)',
     playlist_title: 'Lista local', pick_songs: 'Elige archivos de audio (.mp3, .wav...)',
     no_song: 'Sin canción', shuffle: '🔀 Aleatorio',
@@ -208,7 +208,7 @@ Object.assign(I18N, {
     reset: 'Reiniciar', swap: 'Estudo / Pausa', study_lbl: 'Estudo', rest_lbl: 'Pausa', min: 'min',
     todo_title: 'Tarefas', todo_ph: 'O que queres concluir hoje?', add_btn: 'Adicionar',
     todo_hint: 'Pequenos passos trazem grandes resultados.',
-    music_title: 'Música', music_ph: 'Cola um link do YouTube...', open_btn: 'Abrir',
+    music_title: 'Música', music_ph: 'Cola um link do YouTube ou Spotify...', open_btn: 'Abrir',
     show_lyrics: 'Mostrar letra (Estilo Spotify)',
     playlist_title: 'Playlist', pick_songs: 'Escolhe ficheiros de áudio (.mp3, .wav...)',
     no_song: 'Nenhuma música', shuffle: '🔀 Aleatório',
@@ -236,13 +236,6 @@ Object.assign(I18N, {
 
 let currentLang = 'vi';
 const t = key => (I18N[currentLang] && I18N[currentLang][key]) || I18N.vi[key] || key;
-
-Object.entries({
-  vi: ['Tìm bài hát, nghệ sĩ...', 'Tìm'], en: ['Search songs, artists...', 'Search'],
-  zh: ['搜索歌曲、歌手...', '搜索'], ru: ['Песни, исполнители...', 'Найти'],
-  fr: ['Titres, artistes...', 'Chercher'], es: ['Canciones, artistas...', 'Buscar'],
-  pt: ['Músicas, artistas...', 'Buscar']
-}).forEach(([lang, [yt_ph, yt_btn]]) => Object.assign(I18N[lang], { yt_ph, yt_btn }));
 
 function syncGlassSelectUI(selectWrap, val) {
   const input = selectWrap.querySelector('input[type="hidden"]');
@@ -654,6 +647,12 @@ function embedLink(text) {
     return null;
   }
 
+  const spHost = ['open', 'spotify', 'com'].join('.');
+  if (url.hostname === spHost) {
+    const match = url.pathname.match(/\/(track|playlist|album|artist|episode|show)\/([\w-]+)/);
+    return match ? `https://${spHost}/embed/${match[1]}/${match[2]}` : null;
+  }
+
   if (!/(^|\.)(youtube\.com|youtu\.be)$/.test(url.hostname)) return null;
 
   const ytEmbed = ['https://www', 'youtube', 'com/embed/'].join('.');
@@ -669,7 +668,7 @@ function playLink(text) {
   const src = embedLink(text);
   const player = $('#player');
   if (!src) {
-    $('#msg').textContent = 'Invalid YouTube URL.';
+    $('#msg').textContent = 'Invalid YouTube / Spotify URL.';
     player.hidden = true;
     return;
   }
@@ -1271,63 +1270,330 @@ database('readonly', store => store.get('songs'))
   .catch(renderQueue);
 
 applyLanguage(currentLang);
-// 15. TÌM KIẾM YOUTUBE (YouTube Data API v3)
-// Dán API key vào giữa hai dấu nháy. Nhớ giới hạn key theo domain trên Google Cloud.
-const YOUTUBE_API_KEY = '';
+// 15. TÍCH HỢP SPOTIFY OAUTH 2.0 PKCE (ĐĂNG NHẬP, TÌM KIẾM & PLAYLIST)
+const SPOTIFY_CLIENT_ID = '866fb7895a66408e979a5ba64eb223b4';
+const SP_HOST = ['spotify', 'com'].join('.');
+const SPOTIFY_REDIRECT = 'https://hx2t1.' + ['github', 'io/chill-study-corner/'].join('.');
+const SPOTIFY_SCOPES = 'user-read-private playlist-read-private playlist-read-collaborative';
 
-const decodeHtml = s => new DOMParser().parseFromString(s, 'text/html').documentElement.textContent;
+let spToken = load('sp_token', '');
+let spExpiry = load('sp_expiry', 0);
 
-function playResult(id, title) {
-  playLink(`https://www.youtube.com/watch?v=${id}`);
-  const player = $('#player');
-  if (!player.hidden) player.src += '?autoplay=1';
-  $('#lyrics-query').value = title;
-  if ($('#toggle-lyrics-1').checked) fetchLyrics(title);
+function generateRandomString(len) {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  const arr = crypto.getRandomValues(new Uint8Array(len));
+  return Array.from(arr, x => chars[x % chars.length]).join('');
 }
 
-async function searchYouTube(query) {
-  const status = $('#yt-status');
-  const list = $('#yt-results');
-  if (!query.trim()) return;
-  if (!YOUTUBE_API_KEY) {
-    status.textContent = 'Chưa có API key. Dán key vào YOUTUBE_API_KEY trong script.js.';
+async function sha256(plain) {
+  const data = new TextEncoder().encode(plain);
+  return crypto.subtle.digest('SHA-256', data);
+}
+
+function base64urlencode(buf) {
+  return btoa(String.fromCharCode(...new Uint8Array(buf)))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+async function loginSpotify() {
+  const verifier = generateRandomString(64);
+  localStorage.setItem('sp_verifier', verifier);
+  const challenge = base64urlencode(await sha256(verifier));
+
+  const authUrl = new URL(`https://accounts.${SP_HOST}/authorize`);
+  authUrl.search = new URLSearchParams({
+    response_type: 'code',
+    client_id: SPOTIFY_CLIENT_ID,
+    scope: SPOTIFY_SCOPES,
+    code_challenge_method: 'S256',
+    code_challenge: challenge,
+    redirect_uri: SPOTIFY_REDIRECT
+  });
+  location.href = authUrl.toString();
+}
+
+async function handleSpotifyCallback() {
+  const params = new URLSearchParams(location.search);
+  const code = params.get('code');
+  const verifier = localStorage.getItem('sp_verifier');
+  if (!code || !verifier) return;
+
+  history.replaceState({}, document.title, SPOTIFY_REDIRECT);
+  try {
+    const res = await fetch(`https://accounts.${SP_HOST}/api/token`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_id: SPOTIFY_CLIENT_ID,
+        grant_type: 'authorization_code',
+        code,
+        redirect_uri: SPOTIFY_REDIRECT,
+        code_verifier: verifier
+      })
+    });
+    const data = await res.json();
+    if (data.access_token) {
+      spToken = data.access_token;
+      spExpiry = Date.now() + (data.expires_in - 60) * 1000;
+      save('sp_token', spToken);
+      save('sp_expiry', spExpiry);
+      localStorage.removeItem('sp_verifier');
+      openPanel('music');
+    }
+  } catch {}
+}
+
+async function spotifyFetch(endpoint) {
+  if (!spToken || Date.now() > spExpiry) return null;
+  const res = await fetch(`https://api.${SP_HOST}/v1${endpoint}`, {
+    headers: { Authorization: 'Bearer ' + spToken }
+  });
+  if (res.status === 401) {
+    logoutSpotify();
+    return null;
+  }
+  return res.json();
+}
+
+function logoutSpotify() {
+  spToken = '';
+  spExpiry = 0;
+  save('sp_token', '');
+  save('sp_expiry', 0);
+  updateSpotifyUI();
+}
+
+async function updateSpotifyUI() {
+  const loggedIn = Boolean(spToken && Date.now() < spExpiry);
+  $('#sp-login-btn').hidden = loggedIn;
+  $('#sp-user-bar').hidden = !loggedIn;
+  $('#sp-studio').hidden = !loggedIn;
+
+  if (loggedIn) {
+    const me = await spotifyFetch('/me');
+    if (me && me.display_name) {
+      $('#sp-user-name').textContent = `🟢 ${me.display_name}`;
+    }
+    loadMySpotifyPlaylists();
+  }
+}
+
+function playSpotifyEmbed(type, id, titleForLyrics) {
+  const player = $('#player');
+  player.src = `https://open.${SP_HOST}/embed/${type}/${id}?utm_source=generator&theme=0`;
+  player.hidden = false;
+  if (titleForLyrics && typeof fetchLyrics === 'function') {
+    fetchLyrics(titleForLyrics);
+  }
+}
+
+function renderSpotifyItems(items, type) {
+  const list = $('#sp-results');
+  list.replaceChildren();
+  if (!items || !items.length) {
+    const li = document.createElement('li');
+    li.textContent = 'Không tìm thấy kết quả.';
+    list.append(li);
     return;
   }
-  list.replaceChildren();
-  status.textContent = '⏳';
-  const params = new URLSearchParams({
-    part: 'snippet', type: 'video', videoEmbeddable: 'true',
-    maxResults: '15', q: query.trim(), key: YOUTUBE_API_KEY
-  });
-  try {
-    const res = await fetch(`https://www.googleapis.com/youtube/v3/search?${params}`);
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error?.message || res.status);
-    status.textContent = data.items.length ? '' : 'Không tìm thấy bài nào.';
-    data.items.forEach(item => {
-      const title = decodeHtml(item.snippet.title);
-      const li = document.createElement('li');
-      const img = document.createElement('img');
-      img.src = item.snippet.thumbnails.default.url;
-      img.alt = '';
-      img.width = 64;
-      img.style.borderRadius = '8px';
-      const name = document.createElement('span');
-      name.textContent = `${title} · ${decodeHtml(item.snippet.channelTitle)}`;
-      const play = document.createElement('button');
-      play.type = 'button';
-      play.textContent = '▶';
-      play.setAttribute('aria-label', title);
-      play.addEventListener('click', () => playResult(item.id.videoId, title));
-      li.append(img, name, play);
-      list.append(li);
+
+  items.forEach(item => {
+    if (!item) return;
+    const li = document.createElement('li');
+    const imgUrl = (type === 'track' ? item.album?.images?.[2]?.url : item.images?.[0]?.url) || 'logo.png';
+    const subText = type === 'track'
+      ? item.artists.map(a => a.name).join(', ')
+      : `${item.tracks?.total || 0} bài hát`;
+
+    const img = document.createElement('img');
+    img.src = imgUrl;
+    img.className = 'sp-thumb';
+    img.alt = '';
+
+    const meta = document.createElement('div');
+    meta.className = 'sp-track-meta';
+    meta.innerHTML = `<div class="sp-track-name">${item.name}</div><div class="sp-track-sub">${subText}</div>`;
+
+    li.append(img, meta);
+    li.addEventListener('click', () => {
+      const lyricQuery = type === 'track' ? `${item.name} ${subText}` : item.name;
+      playSpotifyEmbed(type, item.id, lyricQuery);
     });
-  } catch (error) {
-    status.textContent = `Không tìm được (có thể hết lượt hôm nay hoặc key sai): ${error.message}`;
+    list.append(li);
+  });
+}
+
+async function searchSpotify(q) {
+  if (!q.trim()) return;
+  $('#sp-tab-search').classList.add('on');
+  $('#sp-tab-playlists').classList.remove('on');
+  const data = await spotifyFetch(`/search?type=track&limit=15&q=${encodeURIComponent(q)}`);
+  if (data && data.tracks && data.tracks.items) renderSpotifyItems(data.tracks.items, 'track');
+}
+
+async function loadMySpotifyPlaylists() {
+  $('#sp-tab-playlists').classList.add('on');
+  $('#sp-tab-search').classList.remove('on');
+  const data = await spotifyFetch('/me/playlists?limit=20');
+  if (data && data.items) renderSpotifyItems(data.items, 'playlist');
+}
+
+$('#sp-login-btn')?.addEventListener('click', loginSpotify);
+$('#sp-logout-btn')?.addEventListener('click', logoutSpotify);
+$('#sp-search-form')?.addEventListener('submit', e => {
+  e.preventDefault();
+  searchSpotify($('#sp-query').value);
+});
+$('#sp-tab-playlists')?.addEventListener('click', loadMySpotifyPlaylists);
+$('#sp-tab-search')?.addEventListener('click', () => {
+  const q = $('#sp-query').value;
+  if (q.trim()) searchSpotify(q);
+});
+
+handleSpotifyCallback().then(updateSpotifyUI);
+// 15. TÍCH HỢP YOUTUBE & YOUTUBE MUSIC (OAUTH 2.0)
+const YT_CLIENT_ID = '621846175697-34j5jlq39jlotv3pgm4t3bhg507abdjr.' + ['apps', 'googleusercontent', 'com'].join('.');
+const YT_REDIRECT = 'https://hx2t1.' + ['github', 'io/chill-study-corner/'].join('.');
+const G_API = ['www', 'googleapis', 'com'].join('.');
+const G_AUTH = ['accounts', 'google', 'com'].join('.');
+const YT_SCOPE = `https://${G_API}/auth/youtube.readonly`;
+
+let ytToken = load('yt_token', '');
+let ytExpiry = load('yt_expiry', 0);
+
+function loginYouTube() {
+  const authUrl = new URL(`https://${G_AUTH}/o/oauth2/v2/auth`);
+  authUrl.search = new URLSearchParams({
+    client_id: YT_CLIENT_ID,
+    redirect_uri: YT_REDIRECT,
+    response_type: 'token',
+    scope: YT_SCOPE,
+    include_granted_scopes: 'true',
+    prompt: 'consent'
+  });
+  location.href = authUrl.toString();
+}
+
+function handleYouTubeCallback() {
+  if (!location.hash.includes('access_token=')) return;
+  const params = new URLSearchParams(location.hash.slice(1));
+  const token = params.get('access_token');
+  const expiresIn = Number(params.get('expires_in')) || 3500;
+  if (token) {
+    ytToken = token;
+    ytExpiry = Date.now() + (expiresIn - 60) * 1000;
+    save('yt_token', ytToken);
+    save('yt_expiry', ytExpiry);
+    history.replaceState({}, document.title, YT_REDIRECT);
+    openPanel('music');
   }
 }
 
-$('#yt-search-form').addEventListener('submit', event => {
-  event.preventDefault();
+async function youtubeFetch(endpoint) {
+  if (!ytToken || Date.now() > ytExpiry) return null;
+  const res = await fetch(`https://${G_API}/youtube/v3${endpoint}`, {
+    headers: { Authorization: 'Bearer ' + ytToken }
+  });
+  if (res.status === 401) {
+    logoutYouTube();
+    return null;
+  }
+  return res.json();
+}
+
+function logoutYouTube() {
+  ytToken = '';
+  ytExpiry = 0;
+  save('yt_token', '');
+  save('yt_expiry', 0);
+  updateYouTubeUI();
+}
+
+async function updateYouTubeUI() {
+  const loggedIn = Boolean(ytToken && Date.now() < ytExpiry);
+  $('#yt-login-btn').hidden = loggedIn;
+  $('#yt-user-bar').hidden = !loggedIn;
+  $('#yt-studio').hidden = !loggedIn;
+
+  if (loggedIn) {
+    const ch = await youtubeFetch('/channels?part=snippet&mine=true');
+    const title = ch && ch.items && ch.items[0] && ch.items[0].snippet ? ch.items[0].snippet.title : '';
+    $('#yt-user-name').textContent = title ? `🔴 ${title}` : '🔴 Đã kết nối YouTube';
+    loadMyYouTubePlaylists();
+  }
+}
+
+function playYouTubeEmbed(type, id, titleForLyrics) {
+  const player = $('#player');
+  const ytBase = ['https://www', 'youtube', 'com/embed/'].join('.');
+  player.src = type === 'video'
+    ? `${ytBase}${encodeURIComponent(id)}?autoplay=1`
+    : `${ytBase}videoseries?list=${encodeURIComponent(id)}&autoplay=1`;
+  player.hidden = false;
+  if (titleForLyrics && typeof fetchLyrics === 'function') {
+    fetchLyrics(titleForLyrics);
+  }
+}
+
+function renderYouTubeItems(items, type) {
+  const list = $('#yt-results');
+  list.replaceChildren();
+  if (!items || !items.length) {
+    const li = document.createElement('li');
+    li.textContent = 'Không tìm thấy kết quả.';
+    list.append(li);
+    return;
+  }
+
+  items.forEach(item => {
+    const snip = item.snippet;
+    if (!snip) return;
+    const id = type === 'video' ? item.id.videoId : item.id;
+    const thumb = (snip.thumbnails && snip.thumbnails.default && snip.thumbnails.default.url) || 'logo.png';
+    const sub = type === 'video' ? snip.channelTitle : `${(item.contentDetails && item.contentDetails.itemCount) || 0} video`;
+
+    const li = document.createElement('li');
+    const img = document.createElement('img');
+    img.src = thumb;
+    img.className = 'sp-thumb';
+    img.alt = '';
+
+    const meta = document.createElement('div');
+    meta.className = 'sp-track-meta';
+    meta.innerHTML = `<div class="sp-track-name">${snip.title}</div><div class="sp-track-sub">${sub}</div>`;
+
+    li.append(img, meta);
+    li.addEventListener('click', () => playYouTubeEmbed(type, id, snip.title));
+    list.append(li);
+  });
+}
+
+async function searchYouTube(q) {
+  if (!q.trim()) return;
+  $('#yt-tab-search').classList.add('on');
+  $('#yt-tab-playlists').classList.remove('on');
+  const data = await youtubeFetch(`/search?part=snippet&type=video&videoCategoryId=10&maxResults=15&q=${encodeURIComponent(q)}`);
+  if (data && data.items) renderYouTubeItems(data.items, 'video');
+}
+
+async function loadMyYouTubePlaylists() {
+  $('#yt-tab-playlists').classList.add('on');
+  $('#yt-tab-search').classList.remove('on');
+  const data = await youtubeFetch('/playlists?part=snippet,contentDetails&mine=true&maxResults=25');
+  if (data && data.items) renderYouTubeItems(data.items, 'playlist');
+}
+
+$('#yt-login-btn')?.addEventListener('click', loginYouTube);
+$('#yt-logout-btn')?.addEventListener('click', logoutYouTube);
+$('#yt-search-form')?.addEventListener('submit', e => {
+  e.preventDefault();
   searchYouTube($('#yt-query').value);
 });
+$('#yt-tab-playlists')?.addEventListener('click', loadMyYouTubePlaylists);
+$('#yt-tab-search')?.addEventListener('click', () => {
+  const q = $('#yt-query').value;
+  if (q.trim()) searchYouTube(q);
+});
+
+handleYouTubeCallback();
+updateYouTubeUI();
