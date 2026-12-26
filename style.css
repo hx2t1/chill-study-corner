@@ -657,3 +657,16 @@ input[type=range] { width: 48%; min-width: 90px; accent-color: var(--accent); cu
 .lyrics-offset .button { min-height: 30px; padding: 4px 10px; font-size: 11px; }
 .sp-results { overflow-x: hidden; }
 .lyric-sync { width: 100%; margin-bottom: 8px; min-height: 34px; font-size: 12px; }
+
+/* SỐ ĐỒNG HỒ KIỂU iOS: bo tròn, dày, trong như kính */
+.hero-clock, .dial #time {
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.hero-clock {
+  font-weight: 800; letter-spacing: -.02em;
+  background-image: linear-gradient(180deg, #fff 8%, #ffffffd9 45%, #ffffff8c 100%);
+  filter: drop-shadow(0 1px 0 #ffffff66) drop-shadow(0 10px 26px #0b14304d);
+}
+.dial #time { font-weight: 700; letter-spacing: -.02em; text-shadow: 0 4px 18px #0b14304d; }
+[data-theme=light] .hero-clock { background-image: linear-gradient(180deg, #1e293b, #475569b3); filter: none; }
