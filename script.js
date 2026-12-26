@@ -720,6 +720,8 @@ function renderRepeat() {
     b.setAttribute('aria-pressed', String(repeatOne));
     b.textContent = `🔁 Lặp 1 bài: ${repeatOne ? 'bật' : 'tắt'}`;
   });
+  $('#yb-repeat').classList.toggle('on', repeatOne);
+  $('#yb-repeat').setAttribute('aria-pressed', String(repeatOne));
 }
 $$('.repeat-toggle').forEach(b => b.addEventListener('click', () => {
   repeatOne = !repeatOne;
@@ -789,6 +791,7 @@ function onYouTubeState(event) {
     if (info.video_id && info.video_id !== ytLastVideo) {
       ytLastVideo = info.video_id;
       ytPlayed.add(info.video_id);
+      if (ytHistory[ytHistory.length - 1] !== info.video_id) ytHistory.push(info.video_id);
       // kênh "Ca sĩ - Topic" chỉ ghi tên bài, nên thêm tên ca sĩ để tìm đúng lời
       const topic = / - Topic$/.test(info.author || '');
       const query = topic ? `${info.author.replace(/ - Topic$/, '')} ${info.title}` : info.title;
@@ -825,7 +828,10 @@ function sameSong(a, b) {
 
 async function playSimilar() {
   const now = ytPlayer.getVideoData();
-  const pick = () => ytQueue.find(v => !ytPlayed.has(v.id) && !sameSong(v.title, now.title));
+  const pick = () => {
+    const fresh = ytQueue.filter(v => !ytPlayed.has(v.id) && !sameSong(v.title, now.title));
+    return fresh[shuffleOn ? Math.floor(Math.random() * fresh.length) : 0];
+  };
   let next = pick();
   if (!next) {
     const artist = (now.author || '').replace(/ - Topic$|official|vevo/gi, '').trim();
@@ -840,6 +846,60 @@ async function playSimilar() {
   ytPlayed.add(next.id);
   playYouTube({ video: next.id, autoplay: true });
 }
+
+// Thanh phát nhạc trên dock
+let shuffleOn = false;
+let seeking = false;
+const ytHistory = [];
+const clockText = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+$('#yb-play').addEventListener('click', () => {
+  ytPlayer.getPlayerState() === 1 ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
+});
+$('#yb-next').addEventListener('click', () => {
+  const list = ytPlayer.getPlaylist?.();
+  if (list && (shuffleOn || ytPlayer.getPlaylistIndex() < list.length - 1)) ytPlayer.nextVideo();
+  else playSimilar();
+});
+$('#yb-prev').addEventListener('click', () => {
+  if (ytPlayer.getCurrentTime() > 3) return ytPlayer.seekTo(0, true);
+  if (ytPlayer.getPlaylist?.()) return ytPlayer.previousVideo();
+  if (ytHistory.length < 2) return ytPlayer.seekTo(0, true);
+  ytHistory.pop();
+  playYouTube({ video: ytHistory[ytHistory.length - 1], autoplay: true });
+});
+$('#yb-shuffle').addEventListener('click', () => {
+  shuffleOn = !shuffleOn;
+  $('#yb-shuffle').classList.toggle('on', shuffleOn);
+  $('#yb-shuffle').setAttribute('aria-pressed', String(shuffleOn));
+  if (ytPlayer.getPlaylist?.()) ytPlayer.setShuffle(shuffleOn);
+});
+$('#yb-repeat').addEventListener('click', () => $('.repeat-toggle').click());
+$('#yb-seek').addEventListener('input', () => {
+  seeking = true;
+  $('#yb-now').textContent = clockText($('#yb-seek').value / 1000 * ytPlayer.getDuration());
+});
+$('#yb-seek').addEventListener('change', () => {
+  ytPlayer.seekTo($('#yb-seek').value / 1000 * ytPlayer.getDuration(), true);
+  seeking = false;
+});
+
+function updateYouTubeBar() {
+  const show = activeSource === 'yt' && Boolean(ytPlayer?.getPlayerState);
+  $('#yt-bar').hidden = !show;
+  document.body.classList.toggle('has-yt-bar', show);
+  if (!show) return;
+  $('#yt-bar').style.bottom = `${window.innerHeight - $('.dock').getBoundingClientRect().top + 8}px`;
+  $('#yb-play').textContent = ytPlayer.getPlayerState() === 1 ? '⏸' : '▶';
+  const total = ytPlayer.getDuration() || 0;
+  const time = ytPlayer.getCurrentTime() || 0;
+  $('#yb-total').textContent = clockText(total);
+  if (seeking) return;
+  $('#yb-now').textContent = clockText(time);
+  $('#yb-seek').value = total ? time / total * 1000 : 0;
+  $('#yb-seek').style.setProperty('--done', `${total ? time / total * 100 : 0}%`);
+}
+setInterval(updateYouTubeBar, 250);
 
 // Cập nhật lời theo thời gian bài đang phát
 setInterval(() => {

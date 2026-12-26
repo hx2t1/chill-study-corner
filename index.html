@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body class="in-intro">
   <video id="bgv" autoplay loop muted playsinline hidden></video>
@@ -501,6 +501,21 @@
     <button type="button" data-p="bg"><span>▧</span><small data-i18n="nav_bg">Nền</small></button>
   </nav>
 
-  <script src="script.js?v=5"></script>
+  <div id="yt-bar" class="yt-bar glass" hidden>
+    <div class="yt-bar-buttons">
+      <button type="button" id="yb-shuffle" aria-label="Phát ngẫu nhiên" aria-pressed="false">🔀</button>
+      <button type="button" id="yb-prev" aria-label="Bài trước">⏮</button>
+      <button type="button" id="yb-play" class="yb-main" aria-label="Phát hoặc tạm dừng">▶</button>
+      <button type="button" id="yb-next" aria-label="Bài tiếp">⏭</button>
+      <button type="button" id="yb-repeat" aria-label="Lặp 1 bài" aria-pressed="false">🔁</button>
+    </div>
+    <div class="yt-bar-progress">
+      <span id="yb-now">0:00</span>
+      <input id="yb-seek" type="range" min="0" max="1000" value="0" aria-label="Tua bài hát">
+      <span id="yb-total">0:00</span>
+    </div>
+  </div>
+
+  <script src="script.js?v=6"></script>
 </body>
 </html>

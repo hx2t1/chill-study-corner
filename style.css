@@ -670,3 +670,16 @@ input[type=range] { width: 48%; min-width: 90px; accent-color: var(--accent); cu
 }
 .dial #time { font-weight: 700; letter-spacing: -.02em; text-shadow: 0 4px 18px #0b14304d; }
 [data-theme=light] .hero-clock { background-image: linear-gradient(180deg, #1e293b, #475569b3); filter: none; }
+
+/* THANH PHÁT NHẠC TRÊN DOCK */
+.yt-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 96px; z-index: 30; width: min(620px, calc(100% - 20px)); padding: 10px 18px 8px; border-radius: 22px; }
+.yt-bar-buttons { display: flex; justify-content: center; align-items: center; gap: 18px; }
+.yt-bar-buttons button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; font-size: 17px; font-variant-emoji: text; opacity: .75; }
+.yt-bar-buttons button:hover { opacity: 1; }
+.yt-bar-buttons button.on { opacity: 1; background: #ffffff30; box-shadow: 0 0 0 1px var(--accent); }
+.yt-bar-buttons .yb-main { background: #fff; color: #111; opacity: 1; }
+.yt-bar-progress { display: flex; align-items: center; gap: 10px; font-size: 11px; font-variant-numeric: tabular-nums; }
+.yt-bar-progress input { flex: 1; height: 4px; margin: 6px 0; appearance: none; border-radius: 9px; cursor: pointer; background: linear-gradient(90deg, #fff var(--done, 0%), #ffffff40 var(--done, 0%)); }
+.yt-bar-progress input::-webkit-slider-thumb { appearance: none; width: 11px; height: 11px; border-radius: 50%; background: #fff; }
+body.has-yt-bar { padding-bottom: 210px; }
+body.has-yt-bar .mini-player { display: none; }
