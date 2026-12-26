@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body class="in-intro">
   <video id="bgv" autoplay loop muted playsinline hidden></video>
@@ -229,6 +229,16 @@
         </div>
 
         <button type="button" class="button soft repeat-toggle" aria-pressed="false">🔁 Lặp 1 bài: tắt</button>
+        <div class="seek-styles" role="group" aria-label="Kiểu thanh tua">
+          <small>Kiểu thanh tua nhạc</small>
+          <button type="button" class="button soft" data-seek="wave">Sóng lượn</button>
+          <button type="button" class="button soft" data-seek="line">Đường thẳng</button>
+          <button type="button" class="button soft" data-seek="bars">Cột nhạc</button>
+          <button type="button" class="button soft" data-seek="dots">Chấm nhảy</button>
+          <button type="button" class="button soft" data-seek="zigzag">Zigzag</button>
+          <button type="button" class="button soft" data-seek="rainbow">Cầu vồng</button>
+          <button type="button" class="button soft" data-seek="comet">Sao chổi</button>
+        </div>
         <p id="msg" class="helper"></p>
         <div id="yt-frame" hidden><div id="yt-holder"></div></div>
         <iframe id="player" hidden allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
@@ -495,13 +505,7 @@
     <button type="button" data-p="timer" class="on"><span>◷</span><small data-i18n="nav_timer">Giờ học</small></button>
     <button type="button" data-p="todo"><span>☷</span><small data-i18n="nav_todo">Việc</small></button>
     <button type="button" data-p="music"><span>♫</span><small data-i18n="nav_music">Nhạc</small></button>
-    <button type="button" data-p="playlist"><span>▤</span><small data-i18n="nav_playlist">Playlist</small></button>
-    <button type="button" data-p="theme"><span>✧</span><small data-i18n="nav_theme">Theme</small></button>
-    <button type="button" data-p="sound"><span>♬</span><small data-i18n="nav_sound">Âm thanh</small></button>
-    <button type="button" data-p="bg"><span>▧</span><small data-i18n="nav_bg">Nền</small></button>
-  </nav>
-
-  <div id="yt-bar" class="yt-bar glass" hidden>
+  <div id="yt-bar" class="yt-bar" hidden>
     <div class="yt-bar-buttons">
       <button type="button" id="yb-shuffle" aria-label="Phát ngẫu nhiên" aria-pressed="false">🔀</button>
       <button type="button" id="yb-prev" aria-label="Bài trước">⏮</button>
@@ -511,11 +515,16 @@
     </div>
     <div class="yt-bar-progress">
       <span id="yb-now">0:00</span>
-      <input id="yb-seek" type="range" min="0" max="1000" value="0" aria-label="Tua bài hát">
+      <div class="yb-track"><canvas id="yb-wave" aria-hidden="true"></canvas><input id="yb-seek" type="range" min="0" max="1000" value="0" aria-label="Tua bài hát"></div>
       <span id="yb-total">0:00</span>
     </div>
   </div>
+    <button type="button" data-p="playlist"><span>▤</span><small data-i18n="nav_playlist">Playlist</small></button>
+    <button type="button" data-p="theme"><span>✧</span><small data-i18n="nav_theme">Theme</small></button>
+    <button type="button" data-p="sound"><span>♬</span><small data-i18n="nav_sound">Âm thanh</small></button>
+    <button type="button" data-p="bg"><span>▧</span><small data-i18n="nav_bg">Nền</small></button>
+  </nav>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

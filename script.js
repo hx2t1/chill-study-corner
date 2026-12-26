@@ -889,7 +889,6 @@ function updateYouTubeBar() {
   $('#yt-bar').hidden = !show;
   document.body.classList.toggle('has-yt-bar', show);
   if (!show) return;
-  $('#yt-bar').style.bottom = `${window.innerHeight - $('.dock').getBoundingClientRect().top + 8}px`;
   $('#yb-play').textContent = ytPlayer.getPlayerState() === 1 ? '⏸' : '▶';
   const total = ytPlayer.getDuration() || 0;
   const time = ytPlayer.getCurrentTime() || 0;
@@ -897,9 +896,93 @@ function updateYouTubeBar() {
   if (seeking) return;
   $('#yb-now').textContent = clockText(time);
   $('#yb-seek').value = total ? time / total * 1000 : 0;
-  $('#yb-seek').style.setProperty('--done', `${total ? time / total * 100 : 0}%`);
 }
 setInterval(updateYouTubeBar, 250);
+
+// Các kiểu thanh tua có hiệu ứng
+let seekStyle = load('seekStyle', 'wave');
+let seekPhase = 0, seekLast = 0;
+function renderSeekStyle() {
+  $$('[data-seek]').forEach(b => {
+    b.classList.toggle('on', b.dataset.seek === seekStyle);
+    b.setAttribute('aria-pressed', String(b.dataset.seek === seekStyle));
+  });
+}
+$$('[data-seek]').forEach(b => b.addEventListener('click', () => {
+  seekStyle = b.dataset.seek;
+  save('seekStyle', seekStyle);
+  renderSeekStyle();
+}));
+renderSeekStyle();
+
+function drawSeek(now) {
+  requestAnimationFrame(drawSeek);
+  const canvas = $('#yb-wave');
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const playing = activeSource === 'yt' && ytPlayer?.getPlayerState?.() === 1;
+  if (playing) seekPhase += Math.min(now - seekLast, 50) / 1000; // tạm dừng thì hiệu ứng đứng yên
+  seekLast = now;
+  if (!w) return;
+
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  if (canvas.width !== Math.round(w * ratio)) {
+    canvas.width = Math.round(w * ratio);
+    canvas.height = Math.round(h * ratio);
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const mid = h / 2;
+  const x = 5 + ($('#yb-seek').value / 1000) * (w - 10);
+  const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#83d9ff';
+  const line = (from, to, color, y = () => mid, width = 3) => {
+    ctx.beginPath();
+    for (let i = from; i < to; i += 1) ctx.lineTo(i, y(i));
+    ctx.lineTo(to, y(to));
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.stroke();
+  };
+  const dot = (cx, cy, r, color) => {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+  };
+  line(x, w - 2, '#ffffff40'); // phần chưa phát
+
+  if (seekStyle === 'wave') {
+    line(2, x, accent, i => mid + Math.sin(i / 4 - seekPhase * 6) * 4);
+  } else if (seekStyle === 'zigzag') {
+    line(2, x, accent, i => mid + (Math.abs(((i - seekPhase * 25) % 12 + 12) % 12 - 6) - 3) * 1.4, 2.5);
+  } else if (seekStyle === 'bars') {
+    ctx.fillStyle = accent;
+    for (let i = 2; i < x; i += 5) {
+      const size = 4 + Math.abs(Math.sin(i * 0.9 + seekPhase * 7)) * (h - 6);
+      ctx.fillRect(i, mid - size / 2, 3, size);
+    }
+  } else if (seekStyle === 'dots') {
+    for (let i = 4; i < x; i += 8) dot(i, mid + Math.sin(i / 10 - seekPhase * 8) * 4, 2.3, accent);
+  } else if (seekStyle === 'rainbow') {
+    for (let i = 2; i < x; i += 3) line(i, Math.min(i + 3, x), `hsl(${(i * 2 - seekPhase * 120) % 360} 95% 68%)`, () => mid, 5);
+  } else if (seekStyle === 'comet') {
+    const tail = ctx.createLinearGradient(Math.max(0, x - 90), 0, x, 0);
+    tail.addColorStop(0, 'transparent');
+    tail.addColorStop(1, accent);
+    line(2, x, '#ffffff70', () => mid, 2);
+    line(Math.max(2, x - 90), x, tail, () => mid, 6);
+    for (let i = 0; i < 6; i++) {
+      const age = (seekPhase * 1.6 + i / 6) % 1;
+      if (x - age * 60 > 2) dot(x - age * 60, mid + Math.sin(i * 9) * age * 8, 2 * (1 - age), '#fff');
+    }
+  } else {
+    line(2, x, '#fff');
+  }
+  dot(x, mid, 5, '#fff');
+}
+requestAnimationFrame(drawSeek);
 
 // Cập nhật lời theo thời gian bài đang phát
 setInterval(() => {
