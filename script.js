@@ -1904,6 +1904,7 @@ $('#fb-form').addEventListener('submit', async e => {
   $('#fb-msg').textContent = 'Đang gửi…';
   try {
     const res = await fetch('https://formsubmit.co/ajax/goilahai2202@gmail.com', {
+      signal: AbortSignal.timeout(15000),
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ email: $('#fb-mail').value, message: $('#fb-text').value, _subject: 'Phản hồi Chill Study Corner' })
@@ -1913,7 +1914,11 @@ $('#fb-form').addEventListener('submit', async e => {
     $('#fb-text').value = '';
     $('#fb-msg').textContent = 'Đã gửi. Cảm ơn bạn!';
   } catch {
-    $('#fb-msg').textContent = 'Chưa gửi được, thử lại sau nha.';
+    const link = document.createElement('a');
+    link.href = `mailto:goilahai2202@gmail.com?subject=${encodeURIComponent('Phản hồi Chill Study Corner')}&body=${encodeURIComponent($('#fb-text').value)}`;
+    link.textContent = 'Gửi bằng app email';
+    link.style.color = 'var(--accent)';
+    $('#fb-msg').replaceChildren('Chưa gửi được (có thể bị trình chặn quảng cáo chặn). ', link);
   }
   button.disabled = false;
 });

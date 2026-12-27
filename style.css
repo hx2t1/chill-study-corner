@@ -699,7 +699,8 @@ body.has-yt-bar .mini-player { display: none; }
 .intro-card { margin: auto; }
 .sound-pick { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; font-size: 12px; }
 .sound-pick select, #lyric-version, #fb input, #fb textarea { padding: 8px 10px; border: 1px solid #ffffff40; border-radius: 12px; background: #ffffff18; color: inherit; font: inherit; }
-.sound-pick option, #lyric-version option { color: #111; }
+select { color-scheme: dark; }
+select option { background: #1d2547; color: #fff; }
 #lyric-version { width: 100%; margin-top: 6px; font-size: 12px; }
 .music-tabs { display: flex; gap: 6px; margin: 12px 0 0; }
 .music-tabs .button { flex: 1; }
