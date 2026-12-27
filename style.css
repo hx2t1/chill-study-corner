@@ -749,3 +749,8 @@ select option { background: #1d2547; color: #fff; }
   .hero-clock { font-size: 16vh !important; }
   #viz-box { height: 90px; }
 }
+
+/* menu kính mở lên trên khi sát dock */
+.gs-menu { overflow-y: auto; }
+.gs-menu button { flex: 0 0 auto; white-space: nowrap; }
+.glass-select.up .gs-menu { top: auto; bottom: calc(100% + 6px); }

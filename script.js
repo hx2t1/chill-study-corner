@@ -295,6 +295,19 @@ function applyLanguage(lang) {
   if (typeof renderTimer === 'function') renderTimer();
 }
 
+// Menu tự mở lên hoặc xuống để không bị dock che
+function placeMenu(wrap) {
+  const menu = wrap.querySelector('.gs-menu');
+  const box = wrap.getBoundingClientRect();
+  const dock = $('.dock').getBoundingClientRect();
+  const floor = dock.top > innerHeight / 2 ? dock.top : innerHeight; // dock đứng bên trái thì tính tới đáy
+  const below = floor - box.bottom - 12;
+  const above = box.top - 12;
+  const up = below < menu.scrollHeight && above > below;
+  wrap.classList.toggle('up', up);
+  menu.style.maxHeight = `${Math.max(120, up ? above : below)}px`;
+}
+
 $$('.glass-select').forEach(wrap => {
   const trigger = wrap.querySelector('.gs-trigger');
   const name = wrap.dataset.select;
@@ -303,7 +316,10 @@ $$('.glass-select').forEach(wrap => {
     e.stopPropagation();
     const isOpen = wrap.classList.contains('open');
     $$('.glass-select.open').forEach(w => w.classList.remove('open'));
-    if (!isOpen) wrap.classList.add('open');
+    if (!isOpen) {
+      placeMenu(wrap);
+      wrap.classList.add('open');
+    }
   });
 
   wrap.querySelectorAll('.gs-menu button').forEach(btn => {
@@ -314,6 +330,7 @@ $$('.glass-select').forEach(wrap => {
       wrap.classList.remove('open');
       if (name === 'lang') applyLanguage(val);
       else save('setting:' + name, val);
+      if (name === 'alarm') $('#alarm').dispatchEvent(new Event('change'));
     });
   });
 });
@@ -1884,7 +1901,7 @@ function playAlarm() {
     osc.stop(start + length);
   });
 }
-$('#alarm').value = load('alarm', 'bell');
+syncGlassSelectUI($('.glass-select[data-select="alarm"]'), load('alarm', 'bell'));
 $('#alarm').addEventListener('change', () => { save('alarm', $('#alarm').value); playAlarm(); });
 
 // 24. TAB NHẠC ONLINE / PLAYLIST
@@ -1893,34 +1910,20 @@ $$('[data-tab]').forEach(b => b.addEventListener('click', () => {
   $$('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
 }));
 
-// 25. PHẢN HỒI (gửi qua FormSubmit)
+// 25. PHẢN HỒI (soạn sẵn thư Gmail)
 $('#fb-open').addEventListener('click', () => $('#fb').showModal());
 $('#fb-close').addEventListener('click', () => $('#fb').close());
 $('#fb').addEventListener('keydown', e => e.stopPropagation());
-$('#fb-form').addEventListener('submit', async e => {
+$('#fb-form').addEventListener('submit', e => {
   e.preventDefault();
-  const button = e.target.querySelector('[type=submit]');
-  button.disabled = true;
-  $('#fb-msg').textContent = 'Đang gửi…';
-  try {
-    const res = await fetch('https://formsubmit.co/ajax/goilahai2202@gmail.com', {
-      signal: AbortSignal.timeout(15000),
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ email: $('#fb-mail').value, message: $('#fb-text').value, _subject: 'Phản hồi Chill Study Corner' })
-    });
-    const data = await res.json();
-    if (String(data.success) !== 'true') throw new Error();
-    $('#fb-text').value = '';
-    $('#fb-msg').textContent = 'Đã gửi. Cảm ơn bạn!';
-  } catch {
-    const link = document.createElement('a');
-    link.href = `mailto:goilahai2202@gmail.com?subject=${encodeURIComponent('Phản hồi Chill Study Corner')}&body=${encodeURIComponent($('#fb-text').value)}`;
-    link.textContent = 'Gửi bằng app email';
-    link.style.color = 'var(--accent)';
-    $('#fb-msg').replaceChildren('Chưa gửi được (có thể bị trình chặn quảng cáo chặn). ', link);
-  }
-  button.disabled = false;
+  const to = 'goilahai2202@gmail.com';
+  const subject = encodeURIComponent('Phản hồi Chill Study Corner');
+  const body = encodeURIComponent($('#fb-text').value);
+  const phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
+  // máy tính mở Gmail web, điện thoại và máy tính bảng mở app email
+  if (phone) location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+  else window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`, '_blank', 'noopener');
+  $('#fb-msg').textContent = 'Đã soạn sẵn thư, bạn bấm Gửi trong Gmail nha.';
 });
 
 // 26. DỊCH CÁC CHỮ CÒN LẠI SANG TIẾNG ANH
@@ -1976,7 +1979,8 @@ Góp ý cho web=Send feedback
 Đây là web thử nghiệm nên còn trục trặc và sai sót trong quá trình phát triển. Mong bạn cho ý kiến để chúng tôi cải thiện thêm.=This is an experimental site, so expect some bugs. Please tell us how to improve it.
 Gmail của bạn=Your Gmail
 Viết phản hồi=Your feedback
-Gửi=Send
+Gửi bằng Gmail=Send with Gmail
+Đã soạn sẵn thư, bạn bấm Gửi trong Gmail nha.=Your email is ready. Press Send in Gmail.
 Góc học chill được tạo ra để giúp bạn ngồi vào bàn nhẹ nhàng hơn: hẹn giờ học và nghỉ, lên lịch trong tuần, ghi việc cần làm và nghe nhạc ngay trên một trang.=Chill Study Corner makes it easier to sit down and study: focus timer, weekly plan, to-do list and music on one page.
 Thứ 2=Monday
 Thứ 3=Tuesday
@@ -2009,7 +2013,7 @@ function swap(node, key, value, write) {
 function translatePage() {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    if (!n.parentElement.closest('script, #list, #notes, #day-list, #lyrics-body, #yt-results, .lang-pill, .gs-menu')) {
+    if (!n.parentElement.closest('script, #list, #notes, #day-list, #lyrics-body, #yt-results, .lang-pill, .glass-select[data-select="lang"]')) {
       swap(n, 'text', n.nodeValue, v => { n.nodeValue = v; });
     }
   }

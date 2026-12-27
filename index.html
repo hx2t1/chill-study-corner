@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=17" />
 </head>
 <body class="in-intro">
   <video id="bgv" autoplay loop muted playsinline hidden></video>
@@ -124,7 +124,22 @@
           </div>
         </div>
 
-        <label class="sound-pick">Âm báo <select id="alarm"><option value="bell">Chuông</option><option value="digital">Đồng hồ điện tử</option><option value="chime">Chuông gió</option><option value="marimba">Gõ gỗ</option><option value="bird">Chim hót</option><option value="arcade">Trò chơi</option><option value="gong">Cồng</option></select></label>
+        <div class="sound-pick">
+          <span>Âm báo</span>
+          <div class="glass-select" data-select="alarm">
+            <button type="button" class="gs-trigger button soft"><span class="gs-label">Chuông</span> <i>▾</i></button>
+            <div class="gs-menu glass">
+              <button type="button" data-val="bell" class="on">Chuông</button>
+              <button type="button" data-val="digital">Đồng hồ điện tử</button>
+              <button type="button" data-val="chime">Chuông gió</button>
+              <button type="button" data-val="marimba">Gõ gỗ</button>
+              <button type="button" data-val="bird">Chim hót</button>
+              <button type="button" data-val="arcade">Trò chơi</button>
+              <button type="button" data-val="gong">Cồng</button>
+            </div>
+            <input id="alarm" type="hidden" value="bell">
+          </div>
+        </div>
         <div class="row action-row">
           <button id="go" type="button" class="button primary" data-i18n="start">Bắt đầu</button>
           <button id="reset" type="button" class="button soft" data-i18n="reset">Đặt lại</button>
@@ -538,13 +553,12 @@
     <h3>Góp ý cho web</h3>
     <p>Đây là web thử nghiệm nên còn trục trặc và sai sót trong quá trình phát triển. Mong bạn cho ý kiến để chúng tôi cải thiện thêm.</p>
     <form id="fb-form">
-      <input id="fb-mail" type="email" placeholder="Gmail của bạn" required aria-label="Gmail của bạn">
       <textarea id="fb-text" rows="5" maxlength="2000" placeholder="Viết phản hồi" required aria-label="Phản hồi"></textarea>
-      <button type="submit" class="button primary">Gửi</button>
+      <button type="submit" class="button primary">Gửi bằng Gmail</button>
       <p id="fb-msg" class="helper" role="status"></p>
     </form>
   </dialog>
 
-  <script src="script.js?v=14"></script>
+  <script src="script.js?v=17"></script>
 </body>
 </html>
