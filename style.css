@@ -720,7 +720,7 @@ select option { background: #1d2547; color: #fff; }
 #fb-form { display: grid; gap: 8px; }
 
 /* TỰ SẮP XẾP THEO THIẾT BỊ */
-@media (min-width: 761px) { header { padding-right: 110px !important; } }
+@media (min-width: 761px) and (max-width: 1300px) { .hero-top { padding-inline: 105px; } }
 /* điện thoại và máy tính bảng dựng dọc */
 @media (max-width: 1024px) and (orientation: portrait) {
   .workspace { display: flex !important; flex-direction: column; align-items: center; }
@@ -754,3 +754,4 @@ select option { background: #1d2547; color: #fff; }
 .gs-menu { overflow-y: auto; }
 .gs-menu button { flex: 0 0 auto; white-space: nowrap; }
 .glass-select.up .gs-menu { top: auto; bottom: calc(100% + 6px); }
+.music-tabs { margin-bottom: 12px; }
