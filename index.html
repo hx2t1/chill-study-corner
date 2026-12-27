@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body class="in-intro">
   <video id="bgv" autoplay loop muted playsinline hidden></video>
@@ -21,6 +21,7 @@
         <img src="logo.png" alt="Chill Study Corner" class="intro-logo" />
       </div>
       <p class="intro-sub" data-i18n="intro_sub">KHÔNG GIAN TĨNH LẶNG · CHILL MODE</p>
+      <p class="intro-text">Góc học chill được tạo ra để giúp bạn ngồi vào bàn nhẹ nhàng hơn: hẹn giờ học và nghỉ, lên lịch trong tuần, ghi việc cần làm và nghe nhạc ngay trên một trang.</p>
       <button id="enter-btn" type="button" class="button primary intro-btn" data-i18n="intro_btn">
         Bắt đầu học ✨
       </button>
@@ -69,12 +70,12 @@
         </div>
         <div class="glass-select" data-select="lang">
           <button type="button" class="gs-trigger lang-pill">
-            <span class="gs-label">🇻🇳 Tiếng Việt</span>
+            <span class="gs-label">Tiếng Việt</span>
             <i>▾</i>
           </button>
           <div class="gs-menu glass">
-            <button type="button" data-val="vi" class="on">🇻🇳 Tiếng Việt</button>
-            <button type="button" data-val="en">🇬🇧 English</button>
+            <button type="button" data-val="vi" class="on">Tiếng Việt</button>
+            <button type="button" data-val="en">English</button>
             <button type="button" data-val="zh">🇨🇳 中文</button>
             <button type="button" data-val="ru">🇷🇺 Русский</button>
             <button type="button" data-val="fr">🇫🇷 Français</button>
@@ -123,6 +124,7 @@
           </div>
         </div>
 
+        <label class="sound-pick">Âm báo <select id="alarm"><option value="bell">Chuông</option><option value="digital">Đồng hồ điện tử</option><option value="chime">Chuông gió</option><option value="marimba">Gõ gỗ</option><option value="bird">Chim hót</option><option value="arcade">Trò chơi</option><option value="gong">Cồng</option></select></label>
         <div class="row action-row">
           <button id="go" type="button" class="button primary" data-i18n="start">Bắt đầu</button>
           <button id="reset" type="button" class="button soft" data-i18n="reset">Đặt lại</button>
@@ -184,6 +186,10 @@
             <h2 data-i18n="music_title">Nhạc</h2>
           </div>
           <div class="heading-icon">♫</div>
+        </div>
+        <div class="music-tabs">
+          <button type="button" class="button soft on" data-tab="online">YouTube / Spotify</button>
+          <button type="button" class="button soft" data-tab="library">Playlist của máy</button>
         </div>
 
         <!-- KHU VỰC LIÊN KẾT YOUTUBE / YOUTUBE MUSIC -->
@@ -247,10 +253,7 @@
           <a href="https://youtube.com" target="_blank" rel="noopener" class="button soft">YouTube Music ↗</a>
           <a href="https://spotify.com" target="_blank" rel="noopener" class="button soft">Spotify ↗</a>
         </div>
-      </section>
-
-      <!-- 4. DANH SÁCH NHẠC CÁ NHÂN (LOCAL PLAYLIST) -->
-      <section id="p-playlist" class="glass panel" hidden>
+        <div class="library">
         <div class="section-heading">
           <div>
             <span class="kicker">YOUR LIBRARY</span>
@@ -303,7 +306,10 @@
         </label>
 
         <ul id="queue" class="clean-list"></ul>
+        </div>
       </section>
+
+      <!-- 4. DANH SÁCH NHẠC CÁ NHÂN (LOCAL PLAYLIST) -->
       <!-- 5. GIAO DIỆN (THEMES) -->
       <section id="p-theme" class="glass panel" hidden>
         <div class="section-heading">
@@ -494,6 +500,8 @@
         <span id="lyric-offset">0.0s</span>
         <button id="lyric-sooner" type="button" class="button soft">Lời nhanh lên</button>
       </div>
+      <select id="lyric-version" aria-label="Chọn bản lời" hidden></select>
+      <p id="lyric-warn" class="helper"></p>
       <div id="lyrics-body" class="lyrics-body">
         <p class="lyric-placeholder" data-i18n="lyrics_hint">Bật nhạc hoặc nhập tên bài hát để xem lời chạy theo nhạc ✨</p>
       </div>
@@ -519,12 +527,24 @@
       <span id="yb-total">0:00</span>
     </div>
   </div>
-    <button type="button" data-p="playlist"><span>▤</span><small data-i18n="nav_playlist">Playlist</small></button>
     <button type="button" data-p="theme"><span>✧</span><small data-i18n="nav_theme">Theme</small></button>
     <button type="button" data-p="sound"><span>♬</span><small data-i18n="nav_sound">Âm thanh</small></button>
     <button type="button" data-p="bg"><span>▧</span><small data-i18n="nav_bg">Nền</small></button>
   </nav>
 
-  <script src="script.js?v=7"></script>
+  <button id="fb-open" type="button" class="button soft">Phản hồi</button>
+  <dialog id="fb" class="glass">
+    <button id="fb-close" type="button" class="button soft" aria-label="Đóng">✕</button>
+    <h3>Góp ý cho web</h3>
+    <p>Đây là web thử nghiệm nên còn trục trặc và sai sót trong quá trình phát triển. Mong bạn cho ý kiến để chúng tôi cải thiện thêm.</p>
+    <form id="fb-form">
+      <input id="fb-mail" type="email" placeholder="Gmail của bạn" required aria-label="Gmail của bạn">
+      <textarea id="fb-text" rows="5" maxlength="2000" placeholder="Viết phản hồi" required aria-label="Phản hồi"></textarea>
+      <button type="submit" class="button primary">Gửi</button>
+      <p id="fb-msg" class="helper" role="status"></p>
+    </form>
+  </dialog>
+
+  <script src="script.js?v=12"></script>
 </body>
 </html>

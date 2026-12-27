@@ -693,3 +693,58 @@ body.has-yt-bar .mini-player { display: none; }
   .dock button { min-width: 0; }
   body.has-yt-bar { padding-bottom: 170px; }
 }
+
+.intro-text { font-size: 13px; line-height: 1.6; margin: 0 0 14px; opacity: .9; }
+.intro-screen { overflow-y: auto; }
+.intro-card { margin: auto; }
+.sound-pick { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; font-size: 12px; }
+.sound-pick select, #lyric-version, #fb input, #fb textarea { padding: 8px 10px; border: 1px solid #ffffff40; border-radius: 12px; background: #ffffff18; color: inherit; font: inherit; }
+.sound-pick option, #lyric-version option { color: #111; }
+#lyric-version { width: 100%; margin-top: 6px; font-size: 12px; }
+.music-tabs { display: flex; gap: 6px; margin: 12px 0 0; }
+.music-tabs .button { flex: 1; }
+.music-tabs .on { box-shadow: 0 0 0 1px var(--accent); }
+#p-music { display: flex; flex-direction: column; }
+#p-music[hidden] { display: none; }
+#p-music > .section-heading { order: -2; }
+#p-music > .music-tabs { order: -1; }
+#p-music > .library { display: none; border: 0; }
+#p-music.show-library > * { display: none; }
+#p-music.show-library > .section-heading, #p-music.show-library > .music-tabs { display: flex; }
+#p-music.show-library > .library { display: block; }
+#fb-open { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 20; }
+#fb { width: min(420px, calc(100% - 24px)); max-height: 90dvh; color: #fff; background: #1d2547ee; border-radius: 24px; padding: 20px; }
+#fb::backdrop { background: #0008; }
+#fb-close { float: right; }
+#fb-form { display: grid; gap: 8px; }
+
+/* TỰ SẮP XẾP THEO THIẾT BỊ */
+@media (min-width: 761px) { header { padding-right: 110px !important; } }
+/* điện thoại và máy tính bảng dựng dọc */
+@media (max-width: 1024px) and (orientation: portrait) {
+  .workspace { display: flex !important; flex-direction: column; align-items: center; }
+  .workspace > * { width: min(620px, 100%) !important; }
+}
+@media (max-width: 760px) {
+  #fb-open { top: auto; bottom: auto; position: absolute; top: calc(62px + env(safe-area-inset-top, 0px)); padding: 6px 10px; font-size: 11px; }
+  .dock button small { font-size: 9px; }
+  .plan-form label { grid-column: 1 / -1; }
+  input, select, textarea { font-size: 16px !important; }
+}
+/* điện thoại xoay ngang: dock đứng bên trái */
+@media (orientation: landscape) and (max-height: 560px) {
+  body { padding: 0 10px 20px 84px !important; }
+  .dock { top: 6px !important; bottom: 6px !important; left: calc(6px + env(safe-area-inset-left, 0px)) !important; right: auto !important; transform: none !important; flex-direction: column !important; flex-wrap: nowrap !important; justify-content: flex-start !important; width: 70px !important; overflow-y: auto; overflow-x: hidden; }
+  .dock > button { flex: 0 0 auto; min-height: 42px; }
+  .dock .yt-bar { order: -1; flex: 0 0 auto; width: 100%; margin: 0; padding: 0; border: 0; }
+  .dock .yt-bar-buttons { flex-wrap: wrap; gap: 2px; }
+  .dock .yt-bar-progress { display: none; }
+  .hero-clock { font-size: 18vh !important; }
+  #viz-box { height: 52px; padding: 6px 12px; }
+  .stickers { display: none; }
+}
+/* máy tính bảng nằm ngang */
+@media (orientation: landscape) and (min-width: 900px) and (max-width: 1366px) and (pointer: coarse) {
+  .hero-clock { font-size: 16vh !important; }
+  #viz-box { height: 90px; }
+}

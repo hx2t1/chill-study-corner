@@ -352,7 +352,7 @@ function openPanel(name) {
 $$('nav [data-p]').forEach(button => {
   button.addEventListener('click', () => openPanel(button.dataset.p));
 });
-openPanel(load('activePanel', 'timer'));
+openPanel(panels.some(p => p.id === 'p-' + load('activePanel', 'timer')) ? load('activePanel', 'timer') : 'timer');
 // 3. KHÔI PHỤC CÀI ĐẶT & HIỆU ỨNG KÍNH
 const persisted = [
   'study', 'rest', 'master', 'tint', 'gblur', 'dim',
@@ -440,7 +440,7 @@ function timerTick() {
   if (remaining === 0) {
     stopTimer();
     renderTimer();
-    playBell();
+    playAlarm();
     if (isStudy) {
       if (statsDay !== todayKey()) loadStats();
       stats.sessions += 1;
@@ -449,6 +449,7 @@ function timerTick() {
       renderStats();
     }
     setMode(!isStudy);
+    toggleTimer(); // tự chạy phiên kế tiếp
     return;
   }
   renderTimer();
@@ -619,7 +620,10 @@ async function fetchLyrics(query, duration = 0) {
     if (request !== lyricsRequest) return;
     // ưu tiên bản lời có độ dài gần với bài đang phát nhất
     const gap = x => duration ? Math.abs((x.duration || 0) - duration) : 0;
-    const hit = data.filter(x => x.syncedLyrics).sort((a, b) => gap(a) - gap(b))[0] || data.find(x => x.plainLyrics);
+    const versions = data.filter(x => x.syncedLyrics).sort((a, b) => gap(a) - gap(b));
+    const saved = load('version:' + clean, 0);
+    const hit = versions.find(x => x.id === saved) || versions[0] || data.find(x => x.plainLyrics);
+    showVersions(versions, hit, duration, query, clean);
     setSyncing(false);
     setLyricOffset(load(offsetKey(), 0));
 
@@ -1838,3 +1842,178 @@ $('#yt-tab-search')?.addEventListener('click', () => {
 
 handleYouTubeCallback();
 updateYouTubeUI();
+
+// 22. CHỌN BẢN LỜI KHÁC KHI BỊ LỆCH
+function showVersions(versions, hit, duration, query, clean) {
+  const select = $('#lyric-version');
+  const length = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+  select.replaceChildren(...versions.slice(0, 10).map((v, i) =>
+    new Option(`Bản ${i + 1} · ${v.artistName || ''} · ${length(v.duration || 0)}`, v.id, false, v.id === hit?.id)));
+  select.hidden = versions.length < 2;
+  select.onchange = () => {
+    save('version:' + clean, Number(select.value));
+    fetchLyrics(query, duration);
+  };
+  const off = duration && hit?.duration ? Math.abs(hit.duration - duration) : 0;
+  $('#lyric-warn').textContent = off > 4
+    ? `Bản lời này dài lệch ${Math.round(off)} giây so với bài đang phát. Thử bản khác hoặc bấm "Khớp lời".` : '';
+}
+
+// 23. NHIỀU ÂM BÁO
+const ALARMS = { // [tần số, bắt đầu lúc, kéo dài]
+  bell: [[880, 0, 1.2], [660, .5, 1.4]],
+  digital: [[1500, 0, .12], [1500, .2, .12], [1500, .4, .12], [1500, .9, .12], [1500, 1.1, .12]],
+  chime: [[1047, 0, 1], [1319, .25, 1], [1568, .5, 1], [2093, .75, 1.6]],
+  marimba: [[523, 0, .3], [659, .18, .3], [784, .36, .3], [659, .54, .5]],
+  bird: [[2400, 0, .1], [3100, .12, .1], [2600, .3, .08], [3300, .42, .16]],
+  arcade: [[440, 0, .1], [554, .1, .1], [659, .2, .1], [880, .3, .4]],
+  gong: [[110, 0, 3], [165, 0, 2.5], [233, .02, 2]]
+};
+function playAlarm() {
+  ensureAudio();
+  const ctx = masterGain.context;
+  (ALARMS[$('#alarm').value] || ALARMS.bell).forEach(([freq, at, length]) => {
+    const osc = ctx.createOscillator(), gain = ctx.createGain(), start = ctx.currentTime + at;
+    osc.type = $('#alarm').value === 'arcade' ? 'square' : 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(.0001, start);
+    gain.gain.exponentialRampToValueAtTime(osc.type === 'square' ? .12 : .35, start + .02);
+    gain.gain.exponentialRampToValueAtTime(.0001, start + length);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(start);
+    osc.stop(start + length);
+  });
+}
+$('#alarm').value = load('alarm', 'bell');
+$('#alarm').addEventListener('change', () => { save('alarm', $('#alarm').value); playAlarm(); });
+
+// 24. TAB NHẠC ONLINE / PLAYLIST
+$$('[data-tab]').forEach(b => b.addEventListener('click', () => {
+  $('#p-music').classList.toggle('show-library', b.dataset.tab === 'library');
+  $$('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
+}));
+
+// 25. PHẢN HỒI (gửi qua FormSubmit)
+$('#fb-open').addEventListener('click', () => $('#fb').showModal());
+$('#fb-close').addEventListener('click', () => $('#fb').close());
+$('#fb').addEventListener('keydown', e => e.stopPropagation());
+$('#fb-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const button = e.target.querySelector('[type=submit]');
+  button.disabled = true;
+  $('#fb-msg').textContent = 'Đang gửi…';
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/goilahai2202@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ email: $('#fb-mail').value, message: $('#fb-text').value, _subject: 'Phản hồi Chill Study Corner' })
+    });
+    const data = await res.json();
+    if (String(data.success) !== 'true') throw new Error();
+    $('#fb-text').value = '';
+    $('#fb-msg').textContent = 'Đã gửi. Cảm ơn bạn!';
+  } catch {
+    $('#fb-msg').textContent = 'Chưa gửi được, thử lại sau nha.';
+  }
+  button.disabled = false;
+});
+
+// 26. DỊCH CÁC CHỮ CÒN LẠI SANG TIẾNG ANH
+const EN = Object.fromEntries(`Liên kết YouTube / YouTube Music=Connect YouTube / YouTube Music
+Hoặc dán link YouTube / Spotify thủ công=Or paste a YouTube / Spotify link
+Kiểu thanh tua nhạc=Seek bar style
+Sóng lượn=Wave
+Đường thẳng=Line
+Cột nhạc=Bars
+Chấm nhảy=Dots
+Cầu vồng=Rainbow
+Sao chổi=Comet
+Khớp lời=Sync lyrics
+Giờ bấm vào câu đang hát=Now tap the line being sung
+Lời chậm lại=Later
+Lời nhanh lên=Earlier
+Lịch=Plan
+Lịch học=Study plan
+Thêm vào lịch=Add to plan
+Bắt đầu học lúc=Start at
+Học xong lúc=Finish at
+Đã học thật (7 ngày)=Actually studied (7 days)
+Đếm ngược ngày thi=Exam countdown
+Tên kỳ thi=Exam name
+Lưu=Save
+Môn học / việc cần làm=Subject / task
+Phiên này học môn / việc gì?=What are you studying?
+Chợt nhớ chuyện khác? Ghi vào đây=Distracted? Note it here
+Cất=Keep
+🎯 Chế độ tập trung=🎯 Focus mode
+Thoát tập trung=Exit focus
+🔔 Bật thông báo ngày thi=🔔 Exam notifications
+🔔 Đã bật thông báo=🔔 Notifications on
+Thêm vào lịch của máy=Add to device calendar
+🔁 Lặp 1 bài: tắt=🔁 Repeat one: off
+🔁 Lặp 1 bài: bật=🔁 Repeat one: on
+Ngắt kết nối=Disconnect
+Tìm=Search
+Tìm bài hát, playlist trên YouTube Music...=Search songs and playlists...
+Kết quả tìm kiếm=Results
+Playlist của tôi=My playlists
+Playlist của máy=Local playlist
+Âm báo=Alarm
+Chuông=Bell
+Đồng hồ điện tử=Digital
+Chuông gió=Chimes
+Gõ gỗ=Marimba
+Chim hót=Birds
+Trò chơi=Arcade
+Cồng=Gong
+Phản hồi=Feedback
+Góp ý cho web=Send feedback
+Đây là web thử nghiệm nên còn trục trặc và sai sót trong quá trình phát triển. Mong bạn cho ý kiến để chúng tôi cải thiện thêm.=This is an experimental site, so expect some bugs. Please tell us how to improve it.
+Gmail của bạn=Your Gmail
+Viết phản hồi=Your feedback
+Gửi=Send
+Góc học chill được tạo ra để giúp bạn ngồi vào bàn nhẹ nhàng hơn: hẹn giờ học và nghỉ, lên lịch trong tuần, ghi việc cần làm và nghe nhạc ngay trên một trang.=Chill Study Corner makes it easier to sit down and study: focus timer, weekly plan, to-do list and music on one page.
+Thứ 2=Monday
+Thứ 3=Tuesday
+Thứ 4=Wednesday
+Thứ 5=Thursday
+Thứ 6=Friday
+Thứ 7=Saturday
+Chủ nhật=Sunday`.split('\n').map(line => line.split('=')));
+const PATTERNS = [
+  [/^🔥 (\d+) ngày liên tục · hôm nay (\d+) phút$/, '🔥 $1-day streak · $2 min today'],
+  [/^→ Học (\d+) giờ (\d+) phút$/, '→ $1 h $2 min'],
+  [/^Thêm lịch: ghi tên môn.*$/, 'Type a subject, pick a day, then the start and finish time.'],
+  [/^(\d+) phiên · (\d+) phút$/, '$1 sessions · $2 min']
+];
+const originals = new WeakMap();
+function swap(node, key, value, write) {
+  const store = originals.get(node) || {};
+  originals.set(node, store);
+  const saved = store[key];
+  const source = saved && value === saved.out ? saved.src : value;
+  const text = source.trim().replace(/\s+/g, ' ');
+  let out = source;
+  if (currentLang === 'en') {
+    const found = EN[text] || PATTERNS.reduce((r, [re, to]) => r || (re.test(text) && text.replace(re, to)), '');
+    if (found) out = source.replace(source.trim(), () => found);
+  }
+  store[key] = { src: source, out };
+  if (out !== value) write(out);
+}
+function translatePage() {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (!n.parentElement.closest('script, #list, #notes, #day-list, #lyrics-body, #yt-results, .lang-pill, .gs-menu')) {
+      swap(n, 'text', n.nodeValue, v => { n.nodeValue = v; });
+    }
+  }
+  $$('[placeholder]').forEach(el => swap(el, 'ph', el.placeholder, v => { el.placeholder = v; }));
+}
+let translateQueued = false;
+new MutationObserver(() => {
+  if (translateQueued) return;
+  translateQueued = true;
+  requestAnimationFrame(() => { translateQueued = false; translatePage(); });
+}).observe(document.body, { subtree: true, childList: true, characterData: true });
+translatePage();
